@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 1월 부가세 신고: 홈택스 쿠팡 선택불공제 변경 및 분리배송 계산법</title>
+  <meta name="description" content="국세청 부가가치세 기본통칙 46-88-1 대응! 홈택스 사업용신용카드 쿠팡(전자상거래) 선택불공제 공제 전환 방법, 분리배송 중복결제·쿠팡캐시 실카드결제액 대사 가이드." />
+  <link rel="canonical" href="https://coupang.metamirror.club/hometax-vat-guide.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"2027년 1월 부가가치세 확정신고: 홈택스 쿠팡 선택불공제 공제 전환 및 분리배송 대사 가이드","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Organization","name":"MetaMirror Tools"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">Coupang Expense &amp; Receipt Excel Reconciler</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">제품 소개 · Overview</a>
+        <a href="./hometax-vat-guide.html" class="active">1월 부가세 홈택스 가이드</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./refund.html">환불 정책</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>2027년 1월 부가세 신고: 홈택스 쿠팡 '선택불공제' 변경 &amp; 분리배송 실무 가이드</h1>
+      <p>제2기 부가가치세 확정신고(1월 25일 마감) 대비 · 국세청 기본통칙 46-88-1 대응 증빙 정리법</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box amber">
+        <strong>왜 홈택스에서 쿠팡 결제건이 기본 '선택불공제'로 잡힐까요?</strong><br />
+        쿠팡(전자상거래 업종)에서 사업용신용카드로 비품·소모품을 구매하면, 국세청 홈택스는 개인 소비 혼입 가능성 때문에 일괄 <strong>[선택불공제]</strong>로 분류합니다. 실제 사업용 매입세액 공제를 받으려면(부가가치세 기본통칙 46-88-1 기준) 세금신고 시 <strong>[공제]로 직접 전환</strong>하고, 세무조사 대비용 <strong>품목·금액 증빙을 5년간 보관</strong>해야 합니다.
+      </div>
+
+      <h2>1. 세무사 기장 전 꼭 걸러야 하는 쿠팡 대사 오류 2가지</h2>
+      <ul>
+        <li><strong>분리배송(로켓배송 다박스) 2~3배 중복 합산 오류:</strong> 하나의 주문번호가 여러 배송 박스로 나뉘어 화면에 표시될 때, 각 박스의 결제금액을 그대로 더하면 법인카드 청구금액보다 2~3배 부풀려집니다. 반드시 <strong>고유 주문번호(Order ID) 단위로 1회만 합산</strong>해야 합니다.</li>
+        <li><strong>쿠팡캐시·적립금 차감 누락:</strong> 카드 명세서에는 <code>주문총결제액 - 쿠팡캐시 사용액 = 실카드결제액</code>만 청구되므로, 캐시 사용분을 빼지 않으면 장부가 맞지 않습니다.</li>
+      </ul>
+
+      <h2>2. 분리배송·쿠팡캐시 실카드결제액 미니 계산기 (100% 브라우저 계산)</h2>
+      <div class="card" style="margin: 14px 0;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+          <label>주문 총결제액 (원)<br /><input id="calcGross" type="number" value="85000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>쿠팡캐시 사용액 (원)<br /><input id="calcCash" type="number" value="5000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>분리배송 박스 수 (건)<br /><input id="calcBoxes" type="number" value="3" min="1" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+        </div>
+        <div id="calcOut" style="margin-top:12px; padding:10px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; font-weight:700; color:#065f46;"></div>
+      </div>
+      <h2>3. 실무 3단계 체크리스트 (5분 마감 루틴)</h2>
+      <ol>
+        <li>PC 마이쿠팡(<code>mc.coupang.com</code>) 주문목록에서 <strong>[쿠팡 구매내역·증빙 엑셀 정리기]</strong>를 실행해 4시트 엑셀(<code>.xls</code>)을 저장합니다.</li>
+        <li><strong>[업무용 / 개인용]</strong> 버튼으로 개인 구매건을 제외한 뒤, <code>[주문요약]</code> 시트의 <strong>실카드결제액</strong> 합계가 법인·사업자카드 청구서와 일치하는지 확인합니다.</li>
+        <li>홈택스 <code>조회/발급 → 현금영수증·신용카드 → 사업용신용카드 매입세액 공제 확인</code>에서 쿠팡 업무용 건을 <strong>[공제]</strong>로 변경하고, 다운로드한 4시트 엑셀(매출전표 링크 포함)을 세무사 또는 사내 폴더에 5년 보관합니다.</li>
+      </ol>
+
+      <div class="cta-row" style="margin-top:20px;">
+        <a href="./index.html" class="btn btn-emerald">쿠팡 구매내역·증빙 엑셀 정리기 무료 시작하기 →</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      function update() {
+        var g = Math.max(0, Number(document.getElementById("calcGross").value || 0));
+        var c = Math.max(0, Number(document.getElementById("calcCash").value || 0));
+        var b = Math.max(1, Number(document.getElementById("calcBoxes").value || 1));
+        var net = Math.max(0, g - c);
+        var naive = g * b;
+        var over = Math.max(0, naive - net);
+        document.getElementById("calcOut").textContent =
+          "실카드결제액(전표기준): ₩" + net.toLocaleString() +
+          " | 단순 박스 합산 시 오차: +₩" + over.toLocaleString() + " 과대계상 방지됨";
+      }
+      ["calcGross", "calcCash", "calcBoxes"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", update);
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

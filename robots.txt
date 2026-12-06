@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coupang.metamirror.club/sitemap.xml

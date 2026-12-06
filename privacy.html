@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 (Privacy Policy) | 쿠팡 구매내역·증빙 엑셀 정리기</title>
+  <meta name="description" content="Privacy Policy and Chrome Web Store Limited Use disclosure for Coupang Business Expense &amp; Receipt Excel Reconciler." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">Coupang Expense &amp; Receipt Excel Reconciler</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">제품 소개 · Overview</a>
+        <a href="./index.html#pricing">요금 안내 · Pricing</a>
+        <a href="./privacy.html" class="active">개인정보처리방침 · Privacy</a>
+        <a href="./terms.html">이용약관 · Terms</a>
+        <a href="./refund.html">환불 정책 · Refund</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">문의: support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>개인정보처리방침 · Privacy Policy</h1>
+      <p>시행일자 및 최종 업데이트 (Effective &amp; Last Updated): 2026년 12월 4일 (December 4, 2026)</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box">
+        <strong>핵심 요약 (Core Privacy Guarantee — Zero Order Data Sent to Servers):</strong><br />
+        <strong>쿠팡 구매내역·증빙 엑셀 정리기 (Coupang Business Expense &amp; Receipt Excel Reconciler)</strong>는 모든 주문내역 정산과 엑셀/CSV 생성을 <strong>100% 사용자의 PC 브라우저 내부(Client-Side Local Memory)</strong>에서만 수행합니다. 개발자 서버로 구매내역이나 개인정보를 전송·수집·저장하지 않으며, 수령인 자택/사무실 주소, 전화번호, 공동현관 출입번호는 아예 읽지 않습니다.
+      </div>
+
+      <h2>1. 수집하지 않는 정보 및 100% 브라우저 로컬 처리 원칙 (100% Local In-Browser Processing &amp; Zero PII Collection)</h2>
+      <p>
+        본 크롬 확장 프로그램은 사용자가 직접 팝업 창에서 <strong>[쿠팡 주문내역 불러오기]</strong> 버튼을 클릭했을 때에만 현재 로그인된 마이쿠팡 주문목록 화면(<code>mc.coupang.com</code>, <code>www.coupang.com</code>)에서 정산에 필요한 최소 항목(주문번호, 주문일자, 상품명/수량/금액, 쿠팡캐시 차감액, 실카드결제액, 영수증/전표 조회 링크)만 브라우저 메모리에서 읽어 즉시 로컬 엑셀(<code>.xls</code>) 및 CSV 파일로 변환합니다.
+      </p>
+      <ul>
+        <li><strong>외부 서버 전송 ZERO (Zero External Order Transmission):</strong> 추출된 쿠팡 주문 데이터, 금액 합계, 품목명, 회계 메모는 외부 개발자 서버나 제3자 분석 서버로 절대 전송되지 않습니다. 무료 런칭 버전(v1.0)은 외부 API 통신 자체가 없습니다.</li>
+        <li><strong>민감 배송·연락처 정보 원천 미수집 (Zero Collection of Addresses, Phones, or Door Codes):</strong> 수령인 성명, 자택·사무실 상세 주소, 휴대폰 번호, 공동현관 비밀번호(출입코드), 결제 카드 전체번호 및 은행 계좌번호는 DOM 파싱 대상에서 원천 제외되어 읽거나 저장하지 않습니다.</li>
+        <li><strong>광고·추적 스크립트 미포함 (No Analytics or Tracking SDKs):</strong> 확장 프로그램 내부에 Google Analytics, 제3자 트래킹 픽셀, 원격 코드 실행 스크립트를 일절 포함하지 않습니다.</li>
+      </ul>
+      <p>
+        <em>English Summary:</em> All Coupang order deduplication and spreadsheet generation occur strictly locally within your browser upon explicit user action. We do <strong>not</strong> operate any backend database for order history. Recipient street addresses, phone numbers, shared entrance door passcodes, and full payment card numbers are never accessed, read, stored, or transmitted.
+      </p>
+
+      <h2>2. 브라우저 로컬 저장소 사용 안내 (Use of <code>chrome.storage.local</code>)</h2>
+      <p>
+        사용자의 편의를 위해 아래 설정값만 사용자 본인의 기기 브라우저 내부 저장소(<code>chrome.storage.local</code>)에 보관됩니다.
+      </p>
+      <ul>
+        <li>주문번호별 <strong>업무용 / 개인용</strong> 분류 태그 및 사용자가 직접 입력한 계정과목·적요 메모</li>
+        <li>월간 무료 정산 한도 집계용 고유 주문 식별자 카운트 (<code>YYYY-MM</code> 기준 월 20건 계산용)</li>
+        <li>(선택 사항) Pro 평생 라이선스 사용 시 라이선스 인증 상태 토큰</li>
+      </ul>
+      <p>
+        사용자는 언제든지 확장 프로그램 하단의 <strong>[로컬 데이터 초기화]</strong> 버튼을 클릭하거나 크롬에서 확장 프로그램을 삭제하여 기기에 저장된 모든 로컬 데이터를 즉시 영구 삭제할 수 있습니다.
+      </p>
+      <p>
+        <em>English Summary:</em> We use <code>chrome.storage.local</code> strictly on your local computer to remember your Business/Personal tags, local accounting memos, monthly free-tier counter, and optional Pro license activation state. Clicking "Reset Local Data" (<code>로컬 데이터 초기화</code>) or uninstalling the extension immediately wipes all locally stored data.
+      </p>
+
+      <h2>3. 선택적 Pro 결제 및 라이선스 키 검증 (Optional Pro License Validation &amp; Merchant of Record)</h2>
+      <p>
+        무료 플랜 이용 시에는 어떠한 네트워크 전송도 발생하지 않습니다. 사용자가 선택적으로 <strong>평생 소장 Pro 라이선스($9.99 1회 결제)</strong>를 구매하거나 라이선스 키를 입력하는 경우에만 다음 처리가 이루어집니다.
+      </p>
+      <ul>
+        <li><strong>결제 대행 (Merchant of Record — Creem):</strong> 유료 라이선스 결제, 세금(VAT) 정산 및 구매 영수증 발행은 글로벌 공식 결제 대행사(Merchant of Record)인 <strong>Creem (Armitage Labs OÜ, <code>creem.io</code>)</strong>에서 안전하게 처리됩니다. 개발자는 구매자의 신용카드 번호 등 결제 수단 원본 정보를 직접 수집하거나 보관하지 않습니다.</li>
+        <li><strong>라이선스 키 유효성 검증:</strong> 확장 프로그램에 Pro 라이선스 키를 입력하여 [인증]을 누를 때에만 입력된 라이선스 키 문자열과 비식별 기기 구분자만 HTTPS 암호화 통신으로 라이선스 검증 엔드포인트에 전송되어 정품 여부 및 기기 대수(최대 3대)를 확인합니다. 이 과정에서도 쿠팡 주문내역 데이터는 절대 포함되지 않습니다.</li>
+      </ul>
+      <p>
+        <em>English Summary:</em> Optional Lifetime Pro purchases are processed by <strong>Creem (<code>creem.io</code>)</strong> acting as our Merchant of Record. When activating a Pro license key inside the extension, only the license key string and an anonymous device label are sent via HTTPS solely to verify license validity. Coupang order records are never included in license validation requests.
+      </p>
+
+      <h2>4. Chrome 웹 스토어 제한적 사용 정책 준수 선언 (Chrome Web Store Limited Use Disclosure)</h2>
+      <div class="callout-box blue">
+        <strong>Chrome Web Store User Data Policy — Limited Use Certification:</strong><br />
+        The use of information received from Google/Chrome APIs and active web tabs by <em>Coupang Business Expense &amp; Receipt Excel Reconciler</em> adheres strictly to the <strong>Chrome Web Store User Data Policy</strong>, including the <strong>Limited Use</strong> requirements:
+        <ul style="margin-top: 8px; margin-bottom: 0;">
+          <li>We only access active Coupang order page DOM elements strictly to provide the user-facing single purpose of local expense reconciliation upon explicit user click.</li>
+          <li>We <strong>never</strong> sell, rent, or transfer user data to third parties, data brokers, or advertising platforms.</li>
+          <li>We <strong>never</strong> use or transfer user data for serving personalized, retargeted, or interest-based advertisements.</li>
+          <li>We <strong>never</strong> use or transfer user data to determine creditworthiness or for lending purposes.</li>
+          <li>No humans at the developer side can read your Coupang order data because it never leaves your local browser.</li>
+        </ul>
+      </div>
+
+      <h2>5. 브라우저 권한 사용 목적 (Browser Permissions Justification)</h2>
+      <ul>
+        <li><code>storage</code>: 업무용/개인용 분류, 적요 메모, 월 무료 한도 카운트를 로컬 브라우저에 저장하기 위해 사용합니다.</li>
+        <li><code>activeTab</code>: 사용자가 팝업에서 추출 버튼을 클릭했을 때 현재 열려 있는 쿠팡 주문목록 탭과 통신하기 위해 사용합니다.</li>
+        <li><code>downloads</code>: 생성된 4시트 엑셀(<code>.xls</code>) 및 <code>.csv</code> 파일을 사용자의 PC 다운로드 폴더에 저장하기 위해 사용합니다.</li>
+        <li><code>host_permissions (mc.coupang.com, www.coupang.com)</code>: 마이쿠팡 PC 주문내역 및 전표 링크를 로컬에서 읽어 정산하기 위해 사용합니다.</li>
+      </ul>
+
+      <h2>6. 이용자의 권리 및 개인정보 문의처 (User Rights &amp; Contact Information)</h2>
+      <p>
+        개인정보 보호 정책, 로컬 데이터 처리 방식 또는 결제 영수증 관련 문의사항이 있으시면 아래 공식 이메일로 연락해 주시기 바랍니다. 영업일 기준 1~2일 이내(최대 3영업일 이내) 성실히 답변드립니다.
+      </p>
+      <ul>
+        <li><strong>공식 이메일 (Support &amp; Privacy Contact):</strong> <a href="mailto:support@metamirror.club"><strong>support@metamirror.club</strong></a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p>
+          <a href="./index.html" style="color: #93c5fd;">제품 홈 (Home)</a> ·
+          <a href="./privacy.html" style="color: #93c5fd;">개인정보처리방침 (Privacy Policy)</a> ·
+          <a href="./terms.html" style="color: #93c5fd;">이용약관 (Terms of Service)</a> ·
+          <a href="./refund.html" style="color: #93c5fd;">환불 정책 (Refund Policy)</a> ·
+          문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a>
+        </p>
+        <p style="margin-top: 8px;">© 2026 Coupang Expense Reconciler Developer. Independent utility, not affiliated with Coupang Corp.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쿠팡 구매내역·증빙 엑셀 정리기 | Coupang Business Expense &amp; Receipt Excel Reconciler</title>
+  <meta name="description" content="Deduplicate Coupang split deliveries, calculate net corporate card charges after Coupang Cash, and export a 4-sheet Korean tax accounting Excel (.xls) &amp; UTF-8 CSV locally in Chrome." />
+  <link rel="canonical" href="https://coupang.metamirror.club/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="쿠팡 구매내역·증빙 엑셀 정리기 — 분리배송 중복제거 &amp; 4시트 엑셀" />
+  <meta property="og:description" content="쿠팡 분리배송 중복결제 제거, 쿠팡캐시 차감 실카드결제액 계산, 홈택스 1월 부가세 증빙 엑셀 원클릭 정리." />
+  <meta property="og:url" content="https://coupang.metamirror.club/" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"쿠팡 구매내역·증빙 엑셀 정리기 (Coupang Expense Reconciler)","operatingSystem":"Chrome, Windows, macOS","applicationCategory":"BusinessApplication","url":"https://coupang.metamirror.club/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 주문이 2~3번 중복 합산되는데 해결되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 동일 주문번호(orderId) 기준으로 주문요약 시트에서는 결제금액과 실카드결제액을 1회만 집계하고 품목상세 시트에 모든 상품을 보존합니다."}},{"@type":"Question","name":"개인정보나 주문내역이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 파싱과 엑셀/CSV 생성은 100% 사용자 브라우저 내부에서만 처리되며 수령인 주소, 연락처, 공동현관 비밀번호는 읽지 않습니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">Coupang Expense &amp; Receipt Excel Reconciler</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">제품 소개 · Overview</a>
+        <a href="./hometax-vat-guide.html">1월 부가세 홈택스 가이드</a>
+        <a href="#features">주요 기능 · Features</a>
+        <a href="#pricing">요금 안내 · Pricing</a>
+        <a href="#requirements">시스템 사양 · Specs</a>
+        <a href="./privacy.html">개인정보처리방침 · Privacy</a>
+        <a href="./terms.html">이용약관 · Terms</a>
+        <a href="./refund.html">환불 정책 · Refund</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">문의: support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Chrome Extension (Manifest V3) · 100% 브라우저 로컬 정산</div>
+        <h1>쿠팡 분리배송 중복결제 제거 &amp;<br />세무사 제출용 4시트 엑셀 원클릭 정리기</h1>
+        <p class="en-headline">Coupang Business Expense &amp; Receipt Excel Reconciler for Korean Sole Proprietors, SMB Finance Teams &amp; Accountants</p>
+        <p class="lead">
+          로켓배송 박스가 여러 개로 나뉘어 표시되더라도 고유 주문번호(Order ID) 기준으로 결제금액을 단 1회만 정확히 집계하고, 쿠팡캐시 차감 후 실제 카드 청구금액과 매출전표 링크를 4개 시트 통합 엑셀(<code>.xls</code>) 및 UTF-8 CSV로 즉시 정리합니다. 모든 주문 데이터는 사용자의 PC 브라우저 내부에서만 처리됩니다.
+        </p>
+        <div class="cta-row">
+          <a href="#pricing" class="btn btn-emerald">무료 시작 &amp; 평생 Pro 요금 보기 · View Pricing</a>
+          <a href="./hometax-vat-guide.html" class="btn btn-outline-light">홈택스 선택불공제·분리배송 계산기 →</a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="hero-kpi-card">
+            <strong>분리배송 중복 합산 완벽 차단</strong>
+            <span>Split-delivery boxes sharing one Order ID are counted once on Order Summary while preserving all line items.</span>
+          </div>
+          <div class="hero-kpi-card">
+            <strong>실카드결제액 1원 단위 일치</strong>
+            <span>Automatically deducts Coupang Cash used so totals match corporate credit card billing statements.</span>
+          </div>
+          <div class="hero-kpi-card">
+            <strong>세무기장용 4시트 엑셀(.xls)</strong>
+            <span>Generates [주문요약], [품목상세], [증빙매칭], and [확인필요] ready for Windows/Mac Excel &amp; Hancom Cell.</span>
+          </div>
+          <div class="hero-kpi-card">
+            <strong>서버 전송 ZERO · 로컬 보안</strong>
+            <span>100% client-side processing. Recipient street addresses, phone numbers, and entrance codes are never read.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Key Capabilities · 핵심 기능</span>
+          <h2>수작업 복붙과 중복 합산 오류를 끝내는 4가지 정밀 대사 엔진</h2>
+          <p>Designed specifically to organize existing MyCoupang desktop order records into accountant-ready spreadsheets without uploading sensitive business purchase data to external servers.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-tag">01 · Split-Delivery Deduplication</span>
+            <h3>분리배송(다박스 로켓배송) 중복결제 완벽 제거</h3>
+            <p>
+              하나의 주문번호(<code>orderId</code>)가 2~3개의 배송 박스로 분리되더라도 <strong>[주문요약]</strong> 시트에서는 주문총결제액·쿠팡캐시·실카드결제액을 단 1회만 집계하여 2~3배 과대계상 오류를 원천 방지합니다. 개별 상품 수량과 단가는 <strong>[품목상세]</strong> 시트에 빠짐없이 보존됩니다.
+            </p>
+            <p class="en-note">
+              Groups multiple Rocket shipment cards under their unique Order ID so order-level payment totals are never double-counted, while keeping every individual item row intact on the Item Details sheet.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag emerald">02 · Net Card Statement Matching</span>
+            <h3>쿠팡캐시 차감 반영 '실카드결제액' 자동 산출</h3>
+            <p>
+              법인카드·사업자카드 명세서 금액과 정확히 대사할 수 있도록 <code>주문총결제액 - 쿠팡캐시 차감액 = 실카드결제액</code> 공식을 자동 계산하며, 현금영수증 대상 결제액과 복합결제 차액 여부를 별도 컬럼으로 명확히 구분합니다.
+            </p>
+            <p class="en-note">
+              Reconciles gross order totals against redeemed Coupang Cash points to output the exact net amount billed to your corporate credit or check card statement.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">03 · Business vs Personal 1-Click Filter</span>
+            <h3>업무용 / 개인용 1클릭 분리 및 로컬 적요 메모</h3>
+            <p>
+              개인 계정과 사업자 구매가 섞여 있어도 팝업에서 <strong>[개인용]</strong> 버튼을 한 번 누르면 경비 청구 합계에서 즉시 제외됩니다. 주문별 계정과목(사무용품비, 비품소모품, 복리후생비 등)과 적요 메모를 브라우저 내부(<code>chrome.storage.local</code>)에 안전하게 저장할 수 있습니다.
+            </p>
+            <p class="en-note">
+              Exclude personal household orders from claimable business totals in one click and attach local accounting category tags and memos stored strictly inside your browser.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag amber">04 · Audit Exception Detection</span>
+            <h3>부분취소·반품·증빙누락 [확인필요] 자동 분류</h3>
+            <p>
+              부분취소(<code>취소완료</code>), 반품환불(<code>반품완료</code>), 업무용 주문의 매출전표/현금영수증 링크 미확보 건을 자동으로 감지하여 네 번째 시트인 <strong>[확인필요]</strong> 탭에 검토 사유와 함께 모아줍니다.
+            </p>
+            <p class="en-note">
+              Automatically flags partial cancellations, returns, mixed-payment discrepancies, and missing receipt links in a dedicated Audit Exceptions worksheet before you send files to your tax accountant.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Workbook Structure · 엑셀 출력 구성</span>
+          <h2>세무사·경리 실무 표준에 맞춘 4개 워크시트 구성</h2>
+          <p>한글 깨짐 없는 UTF-8 BOM 표준 포맷으로 생성되어 Windows/macOS Microsoft Excel 및 한컴오피스 한셀(Hcell)에서 즉시 열립니다.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="card-tag">[시트 1 · 주문요약]</span>
+            <h3>Order Summary</h3>
+            <p>고유 주문번호 기준 1회 집계표. 주문총결제액, 쿠팡캐시 차감액, 실카드결제액, 순경비인정액 합계를 제공합니다.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag emerald">[시트 2 · 품목상세]</span>
+            <h3>Item Details</h3>
+            <p>분리배송 박스별 전체 개별 상품명, 옵션, 수량, 단가, 품목금액 및 배송/취소 상태를 누락 없이 기록합니다.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">[시트 3 · 증빙매칭]</span>
+            <h3>Receipt Links</h3>
+            <p>기존 주문의 카드 매출전표·현금영수증·주문상세 페이지로 바로 이동하는 원클릭 하이퍼링크를 매칭합니다. (증빙 위변조/생성 기능 없음)</p>
+          </div>
+          <div class="card">
+            <span class="card-tag amber">[시트 4 · 확인필요]</span>
+            <h3>Audit Exceptions</h3>
+            <p>반품·취소 차액, 복합결제 불일치 등 세무 신고 전 담당자가 꼭 재확인해야 할 예외 항목만 별도로 요약합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Transparent Pricing · 투명한 요금 안내</span>
+          <h2>매월 빠져나가는 구독료 없이, 무료로 먼저 검증하고 필요할 때 평생 소장하세요</h2>
+          <p>Simple, transparent pricing with zero recurring subscription fees. Start free on the Chrome Web Store and upgrade anytime for unlimited multi-month batch exports.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="card-tag emerald">Free Launch Tier · 무료 기본 플랜</span>
+              <h3>무료 플랜 (Free Tier)</h3>
+              <div class="price-amount">$0 <small>/ 영구 무료 (Forever Free)</small></div>
+              <p style="color: var(--slate-600); font-size: 14.5px;">소규모 개인사업자 및 월 20건 이하 비품 구매자를 위한 정식 무료 버전</p>
+
+              <ul class="feature-list">
+                <li><span class="check-dot">✓</span><span><strong>매월 고유 주문 20건까지 무료 정산</strong> (Up to 20 unique deduplicated orders / month)</span></li>
+                <li><span class="check-dot">✓</span><span>분리배송 중복결제 제거 &amp; 쿠팡캐시 차감 실카드결제액 계산</span></li>
+                <li><span class="check-dot">✓</span><span>4개 시트 통합 엑셀(<code>.xls</code>) 및 UTF-8 BOM <code>.csv</code> 다운로드</span></li>
+                <li><span class="check-dot">✓</span><span>업무용 / 개인용 1클릭 분리 및 로컬 메모 저장</span></li>
+                <li><span class="check-dot">✓</span><span>회원가입·신용카드 등록 불필요, 100% 브라우저 로컬 동작</span></li>
+              </ul>
+            </div>
+            <a href="https://chromewebstore.google.com/" class="btn btn-primary" rel="noopener">Chrome 웹 스토어에서 무료 설치 · Install Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="popular-ribbon">1회 결제 평생 소장 · One-Time Lifetime</span>
+            <div>
+              <span class="card-tag">One-Time Lifetime Pro · 무제한 프로 라이선스</span>
+              <h3>평생 소장 Pro (Lifetime Pro)</h3>
+              <div class="price-amount">$9.99 <small>USD · 1회 결제 (One-Time Payment, VAT 별도/자동정산)</small></div>
+              <p style="color: var(--slate-600); font-size: 14.5px;">부가세 분기·반기 신고 및 법인 월말 결산을 위한 무제한 일괄 정산 라이선스</p>
+
+              <ul class="feature-list">
+                <li><span class="check-dot">✓</span><span><strong>월간 주문 건수 제한 완전 해제 — 무제한 정산</strong> (Unlimited monthly orders)</span></li>
+                <li><span class="check-dot">✓</span><span><strong>최근 3개월 · 반기 · 연간(다월) 기간 일괄 추출</strong> (Multi-month, quarterly &amp; annual batch export)</span></li>
+                <li><span class="check-dot">✓</span><span>1개 라이선스 키로 최대 3대 기기 활성화 (사무실 PC · 자택 PC · 노트북)</span></li>
+                <li><span class="check-dot">✓</span><span>향후 v1.x 마이너 업데이트 무료 포함 · 월 구독료 $0</span></li>
+                <li><span class="check-dot">✓</span><span><strong>14일 무조건 환불 보장</strong> (<a href="./refund.html">14-Day Hassle-Free Refund Policy</a>) · 글로벌 결제 대행(MoR) Creem 안전 결제</span></li>
+              </ul>
+            </div>
+            <a href="mailto:support@metamirror.club?subject=Lifetime%20Pro%20License%20Inquiry" class="btn btn-emerald">평생 라이선스 구매 / 문의 ($9.99 One-Time)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="section section-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">System Requirements · 시스템 요구사항</span>
+            <h3>지원 환경 및 호환 오피스 프로그램</h3>
+            <ul class="feature-list" style="margin-bottom: 0;">
+              <li><span class="check-dot">✓</span><span><strong>지원 브라우저 (Browser)</strong>: 데스크톱 Google Chrome v114 이상 (Manifest V3 지원 Chromium 기반 Edge, Brave, Arc 호환)</span></li>
+              <li><span class="check-dot">✓</span><span><strong>운영체제 (OS)</strong>: Windows 10 / 11, macOS 12 Monterey 이상, Linux</span></li>
+              <li><span class="check-dot">✓</span><span><strong>대상 페이지 (Target Web Page)</strong>: PC 웹 마이쿠팡 주문목록 (<code>mc.coupang.com</code> / <code>www.coupang.com</code> 로그인 상태)</span></li>
+              <li><span class="check-dot">✓</span><span><strong>스프레드시트 호환성</strong>: Microsoft Excel (Windows/Mac), 한컴오피스 한셀(Hcell), LibreOffice Calc, Google Sheets</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag emerald">Customer Support · 고객 지원 및 환불 안내</span>
+            <h3>빠르고 명확한 고객 지원 약속</h3>
+            <p>
+              설치·사용 중 문의사항, 라이선스 기기 초기화 요청, 또는 14일 이내 환불 요청은 아래 공식 이메일로 연락해 주시면 <strong>영업일 기준 1~2일 이내(최대 3영업일 이내)</strong> 신속히 답변 및 처리해 드립니다.
+            </p>
+            <div class="callout-box blue">
+              <strong>공식 고객지원 이메일 (Support Email):</strong><br />
+              <a href="mailto:support@metamirror.club"><strong>support@metamirror.club</strong></a><br />
+              <span style="font-size: 13px; color: var(--slate-600);">Response SLA: Within 1–2 business days (guaranteed under 3 business days). Payments &amp; tax invoices for Pro licenses are processed by Creem (creem.io) as our Merchant of Record.</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--slate-500); margin-bottom: 0;">
+              법적 고지 바로가기: <a href="./privacy.html">개인정보처리방침 (Privacy Policy)</a> · <a href="./terms.html">이용약관 (Terms of Service)</a> · <a href="./refund.html">환불 정책 (Refund Policy)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>쿠팡 구매내역·증빙 엑셀 정리기 (Coupang Expense Reconciler)</h4>
+          <p style="margin-bottom: 10px;">
+            개인사업자·법인 실무자를 위한 100% 브라우저 로컬 기반 구매내역 중복제거 및 회계 엑셀 정리 확장 프로그램.
+          </p>
+          <p>Customer Support: <a href="mailto:support@metamirror.club" style="color: #6ee7b7; font-weight: 700;">support@metamirror.club</a></p>
+        </div>
+        <div>
+          <h4>제품 안내 · Product</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html#features">주요 기능 (Features)</a></li>
+            <li><a href="./index.html#pricing">요금 안내 (Pricing: Free &amp; $9.99 Pro)</a></li>
+            <li><a href="./index.html#requirements">시스템 요구사항 (System Specs)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>법적 고지 · Legal &amp; Compliance</h4>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">개인정보처리방침 (Privacy Policy)</a></li>
+            <li><a href="./terms.html">이용약관 (Terms of Service)</a></li>
+            <li><a href="./refund.html">14일 환불 정책 (Refund Policy)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar">
+        <p>
+          <strong>비공식 독립 도구 및 세무 면책 고지 (Independent Tool &amp; Accounting Disclaimer):</strong> 본 소프트웨어는 쿠팡(주)(Coupang Corp.)와 제휴, 후원 또는 승인 관계가 없는 독립적인 브라우저 로컬 스프레드시트 정리 보조 도구입니다. 본 도구는 사용자의 기존 주문내역 데이터를 표 형식으로 재정렬할 뿐 영수증·세금계산서를 임의 생성하거나 변조하지 않으며, 세무사법상 세무대리 또는 공식 세무 자문을 대체하지 않습니다. 최종 부가가치세 매입세액공제 및 세무 신고 적격 여부는 반드시 담당 세무사 또는 국세청 기준을 확인하시기 바랍니다.
+        </p>
+        <p style="margin-top: 6px;">© 2026 Coupang Expense Reconciler Developer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
