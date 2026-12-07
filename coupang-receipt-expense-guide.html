@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쿠팡 사업자 현금영수증·신용카드 매출전표 출력 및 부가세 역산 가이드</title>
+  <meta name="description" content="쿠팡 로켓배송·쿠팡캐시 결제 시 사업자 현금영수증(지출증빙)과 신용카드 매출전표 조회 방법, 개인카드 사업자 경비처리, 부가세 10% 공급가액 역산 계산기." />
+  <link rel="canonical" href="https://coupang.metamirror.club/coupang-receipt-expense-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="쿠팡 사업자 현금영수증·매출전표 정리 &amp; 부가세 역산 가이드" />
+  <meta property="og:description" content="쿠팡캐시·로켓와우 멤버십·개인카드 결제건까지 세무사 제출용 증빙매칭 4시트 엑셀로 1분 만에 정리하는 실무 가이드." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"쿠팡 사업자 현금영수증·신용카드 매출전표 출력 및 부가세 공급가액 역산 가이드","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"MetaMirror Tools"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡캐시로 결제한 금액도 사업자 현금영수증(지출증빙) 발급이 되나요?","acceptedAnswer":{"@type":"Answer","text":"적립·충전 유형에 따라 현금성 쿠팡캐시 사용분은 마이쿠팡 거래내역에서 지출증빙용 현금영수증 번호(사업자번호)를 등록해 발급·조회할 수 있으며, 카드 결제액과 분리해 합산해야 중복 계상을 막을 수 있습니다."}},{"@type":"Question","name":"개인 카드로 급히 구매한 쿠팡 비품도 부가세 매입세액 공제가 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"사업과 직접 관련된 비품·소모품이라면 개인 신용카드 매출전표와 주문 품목 내역을 증빙으로 보관해 세무사를 통해 부가세 신고 및 종합소득세 경비로 반영할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">Coupang Expense &amp; Receipt Excel Reconciler</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">제품 소개 · Overview</a>
+        <a href="./coupang-excel-download-guide.html">구매내역 엑셀 다운로드</a>
+        <a href="./hometax-vat-guide.html">1월 부가세 홈택스 가이드</a>
+        <a href="./coupang-receipt-expense-guide.html" class="active">매출전표·현금영수증 가이드</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>쿠팡 사업자 현금영수증·신용카드 매출전표 &amp; 부가세 역산 가이드</h1>
+      <p>12월 연말 결산·1월 부가세 신고 대비 — 쿠팡캐시 분리, 개인카드 소명, 과세·면세 영수증 구분 체크리스트</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box">
+        <strong>왜 쿠팡 주문 건은 카드전표만 모으면 세무 기장이 막힐까요?</strong><br />
+        법인·사업자카드 청구서에는 상호가 <code>쿠팡(주)</code> 총액으로만 찍혀 <strong>실제 구매 품목(업무용 비품 vs 개인 물품, 과세 vs 면세 식품)</strong>을 알 수 없습니다. 세무대리인은 <strong>① 카드 매출전표/현금영수증 링크</strong>와 <strong>② 주문번호별 품목명·쿠팡캐시 차감 내역</strong>을 함께 요구합니다.
+      </div>
+
+      <h2>1. 결제수단별 쿠팡 적격증빙 확인 포인트</h2>
+      <ul>
+        <li><strong>법인·사업자 신용카드:</strong> 마이쿠팡 주문상세의 <em>신용카드 매출전표</em>로 공제 가능하며, 홈택스에서 <code>선택불공제</code>로 잡힌 경우 업무용 품목 내역을 근거로 <code>공제</code> 전환합니다.</li>
+        <li><strong>쿠팡캐시·계좌이체(현금영수증):</strong> 결제 시 <em>사업자 지출증빙용</em>(사업자등록번호)으로 설정해야 매입세액 공제가 가능합니다. 소득공제용으로 잘못 발급됐다면 홈택스 용도변경 메뉴를 확인하세요.</li>
+        <li><strong>개인카드 혼용 및 부분취소 건:</strong> 개인이 먼저 결제한 사업용 비품은 사내 지출결의서와 함께 <code>[업무용]</code> 태그로 분리 저장하고, 부분 반품 건은 최종 차감 실결제액 기준으로 대사해야 합니다.</li>
+      </ul>
+
+      <h2>2. 부가세 10% 공급가액·세액 역산 계산기 (100% 브라우저 로컬)</h2>
+      <div class="card" style="margin: 14px 0;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+          <label>실카드결제액(부가세 포함 원)<br /><input id="vatTotal" type="number" value="110000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>과세 구분<br /><select id="vatType" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;"><option value="tax">과세 품목 (10% 부가세 포함)</option><option value="exempt">면세 품목 (농축수산물·도서 등)</option></select></label>
+        </div>
+        <div id="vatOut" style="margin-top:12px; padding:10px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; font-weight:700; color:#065f46;"></div>
+      </div>
+
+      <h2>3. 매월·분기별 4시트 증빙매칭 자동화 루틴</h2>
+      <ol>
+        <li><a href="https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb" target="_blank" rel="noopener"><strong>쿠팡 구매내역·증빙 엑셀 정리기</strong></a>로 마이쿠팡 주문을 100% 로컬 스캔합니다.</li>
+        <li><strong>[업무용 / 개인용]</strong> 필터로 개인 소비건을 분리하고 <code>[증빙매칭]</code> 시트에서 카드 매출전표·현금영수증 바로가기 URL을 일괄 확보합니다.</li>
+        <li><code>[확인필요]</code> 시트에 걸린 부분취소·환불 건만 확인한 뒤 세무사에게 통합 <code>.xls</code> 파일을 전달합니다.</li>
+      </ol>
+
+      <div class="cta-row" style="margin-top:20px;">
+        <a href="https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb" class="btn btn-emerald" target="_blank" rel="noopener">Chrome 웹 스토어 무료 설치 · Add to Chrome ↗</a>
+        <a href="./hometax-vat-guide.html" class="btn btn-primary">홈택스 선택불공제 가이드 →</a>
+        <a href="https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557" class="btn btn-outline-light" style="color:#0f172a;border-color:#cbd5e1;" target="_blank" rel="noopener">무제한 평생 Pro ($9.99) ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">제품 홈</a> · <a href="./coupang-excel-download-guide.html" style="color: #93c5fd;">엑셀 다운로드 가이드</a> · <a href="./hometax-vat-guide.html" style="color: #93c5fd;">홈택스 가이드</a> · 문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;">© 2026 Coupang Expense Reconciler Developer. Independent utility, not affiliated with Coupang Corp.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function calcVat() {
+        var total = Math.max(0, Number(document.getElementById("vatTotal").value || 0));
+        var mode = document.getElementById("vatType").value;
+        if (mode === "exempt") {
+          document.getElementById("vatOut").textContent = "면세 공급가액: ₩" + total.toLocaleString() + " | 매입부가세: ₩0 (소득세·법인세 경비만 반영)";
+          return;
+        }
+        var supply = Math.round(total / 1.1);
+        var vat = total - supply;
+        document.getElementById("vatOut").textContent = "공급가액: ₩" + supply.toLocaleString() + " | 공제 가능 부가세(10%): ₩" + vat.toLocaleString();
+      }
+      document.getElementById("vatTotal").addEventListener("input", calcVat);
+      document.getElementById("vatType").addEventListener("change", calcVat);
+      calcVat();
+    })();
+  </script>
+</body>
+</html>
