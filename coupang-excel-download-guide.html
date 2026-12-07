@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쿠팡 구매내역 엑셀 다운로드·영수증 일괄출력 완벽 가이드 (분리배송 중복제거)</title>
+  <meta name="description" content="쿠팡 구매내역 엑셀 다운로드 버튼이 없을 때! 마이쿠팡 분리배송 중복합산과 쿠팡캐시 차액 없이 법인카드 매출전표·현금영수증 포함 4시트 엑셀(.xls)·CSV를 1분 만에 내보내는 방법." />
+  <link rel="canonical" href="https://coupang.metamirror.club/coupang-excel-download-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="쿠팡 구매내역 엑셀 다운로드 &amp; 영수증 일괄 정리 가이드" />
+  <meta property="og:description" content="마이쿠팡 주문내역 분리배송 중복 제거 + 쿠팡캐시 차감 실카드결제액 4시트 엑셀 원클릭 내보내기." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"쿠팡 구매내역 엑셀(.xls)·CSV 다운로드 및 분리배송 중복제거 방법","step":[{"@type":"HowToStep","name":"Chrome 웹 스토어에서 확장 설치","text":"쿠팡 구매내역·증빙 엑셀 정리기를 설치합니다."},{"@type":"HowToStep","name":"마이쿠팡 주문목록 열기","text":"PC 웹(mc.coupang.com) 주문목록 화면에서 팝업을 실행해 주문을 불러옵니다."},{"@type":"HowToStep","name":"4시트 통합 엑셀 및 CSV 저장","text":"개인용 건을 제외한 뒤 [주문요약]·[품목상세]·[증빙매칭]·[확인필요] 통합 엑셀을 다운로드합니다."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡은 왜 구매내역 엑셀 다운로드 기본 버튼이 없나요?","acceptedAnswer":{"@type":"Answer","text":"개인 소비자용 웹 화면 중심이라 세무사 제출용 엑셀 일괄 내려받기 기능을 제공하지 않습니다. 복붙 시 로켓배송 분리배송 박스가 주문번호마다 중복 합산되는 문제가 발생합니다."}},{"@type":"Question","name":"법인카드 매출전표와 현금영수증 링크도 엑셀에 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"네. [증빙매칭] 시트에서 주문별 카드 매출전표·현금영수증·주문상세 바로가기 링크를 원클릭으로 확인할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">Coupang Expense &amp; Receipt Excel Reconciler</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">제품 소개 · Overview</a>
+        <a href="./coupang-excel-download-guide.html" class="active">구매내역 엑셀 다운로드</a>
+        <a href="./hometax-vat-guide.html">1월 부가세 홈택스 가이드</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./refund.html">환불 정책</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>쿠팡 구매내역 엑셀 다운로드 · 법인카드 매출전표 일괄 정리 가이드</h1>
+      <p>마이쿠팡 분리배송 중복결제·쿠팡캐시 차액 오차 없이 세무사 제출용 4시트 엑셀(.xls)로 내보내는 3단계 방법</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box">
+        <strong>왜 마이쿠팡 복붙·수기 정리는 매번 카드 청구서와 맞지 않을까요?</strong><br />
+        쿠팡 PC 웹(<code>mc.coupang.com</code>)에는 구매내역 엑셀 일괄 다운로드 버튼이 없어, 실무자가 드래그 복사를 하면 <strong>① 로켓배송 분리배송 박스가 주문번호마다 2~3번씩 중복 합산</strong>되고, <strong>② 쿠팡캐시 사용분이 빠지지 않아 법인카드 청구금액과 불일치</strong>하는 문제가 발생합니다.
+      </div>
+
+      <h2>1. 세무기장·법인카드 정산용 4시트 엑셀(.xls) 구성</h2>
+      <ul>
+        <li><strong>[주문요약]</strong>: 고유 주문번호(<code>orderId</code>) 기준으로 단 1회만 합산해 주문총결제액·쿠팡캐시 차감액·실카드결제액·현금영수증 대상액을 정확히 맞춥니다.</li>
+        <li><strong>[품목상세]</strong>: 분리배송된 개별 상품명, 옵션, 수량, 단가, 배송/반품 상태를 1건도 누락 없이 기록합니다.</li>
+        <li><strong>[증빙매칭]</strong>: 카드 매출전표·현금영수증·주문상세 원클릭 링크를 주문별로 연결합니다.</li>
+        <li><strong>[확인필요]</strong>: 부분취소·반품 환불·증빙 누락 건만 자동 분류해 세무 신고 전 최종 점검 시간을 줄여줍니다.</li>
+      </ul>
+
+      <h2>2. 쿠팡 구매내역 엑셀 1분 내보내기 3단계</h2>
+      <ol>
+        <li><a href="https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb" target="_blank" rel="noopener"><strong>Chrome 웹 스토어에서 쿠팡 구매내역·증빙 엑셀 정리기 설치</strong></a> (회원가입 없이 100% 브라우저 로컬 실행).</li>
+        <li>PC 마이쿠팡(<code>mc.coupang.com</code> 로그인 상태)에서 확장 아이콘을 누르고 <strong>[쿠팡 주문내역 불러오기]</strong>를 클릭합니다.</li>
+        <li>개인 구매건만 <strong>[개인용]</strong>으로 제외한 뒤, Windows/Mac Excel 및 한셀(Hcell)에서 바로 열리는 <strong>4시트 엑셀(<code>.xls</code>)</strong> 또는 <strong>UTF-8 BOM CSV</strong>로 저장합니다.</li>
+      </ol>
+
+      <div class="cta-row" style="margin-top:20px;">
+        <a href="https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb" class="btn btn-emerald" target="_blank" rel="noopener">Chrome 웹 스토어 무료 설치 · Add to Chrome ↗</a>
+        <a href="./hometax-vat-guide.html" class="btn btn-primary">홈택스 선택불공제 계산기 보기 →</a>
+        <a href="https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557" class="btn btn-outline-light" style="color:#0f172a;border-color:#cbd5e1;" target="_blank" rel="noopener">무제한 평생 Pro ($9.99) ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">제품 홈</a> · <a href="./hometax-vat-guide.html" style="color: #93c5fd;">홈택스 가이드</a> · <a href="./privacy.html" style="color: #93c5fd;">개인정보처리방침</a> · 문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;">© 2026 Coupang Expense Reconciler Developer. Independent utility, not affiliated with Coupang Corp.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
