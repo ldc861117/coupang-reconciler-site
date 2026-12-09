@@ -68,20 +68,22 @@
   <main class="container">
     <article class="legal-body">
       <div class="callout-box blue">
-        <strong>100% 브라우저 로컬 진단:</strong> 입력하신 주문번호와 결제금액은 외부 서버로 일절 전송되지 않습니다. 샘플 5건을 불러와 분리배송 중복 합산과 홈택스 현금영수증 용도변경 누락 세액을 즉시 확인해 보세요.
+        <strong>100% 브라우저 로컬 진단:</strong> 입력하신 주문번호·카드 승인내역은 외부 서버로 일절 전송되지 않습니다. <strong>카드사 이용내역 CSV를 업로드</strong>하거나 <strong>마이쿠팡 주문목록 화면을 전체 복사(Ctrl+A → Ctrl+V)</strong>하면 쿠팡 결제건과 분리배송·공제 누락 세액을 자동 추출합니다.
       </div>
       <div class="cta-row" style="margin:14px 0;">
-        <button id="loadSampleBtn" type="button" class="btn btn-primary">샘플 주문 5건 불러오기</button>
-        <button id="addRowBtn" type="button" class="btn-sm">+ 주문 행 추가</button>
-        <button id="clearRowsBtn" type="button" class="btn-sm">전체 초기화</button>
-        <button id="togglePasteBtn" type="button" class="btn-sm">엑셀·텍스트 일괄 붙여넣기 ▾</button>
+        <button id="uploadCardCsvBtn" type="button" class="btn btn-primary">📂 카드사 승인내역 CSV 업로드 (쿠팡 자동 필터)</button>
+        <input id="cardCsvFileInput" type="file" accept=".csv,.tsv,.txt" style="display:none;" />
+        <button id="togglePasteBtn" type="button" class="btn-sm">📋 화면 복사(Ctrl+A) · 텍스트 일괄 추출 ▾</button>
+        <button id="loadSampleBtn" type="button" class="btn-sm">샘플 5건 불러오기</button>
+        <button id="addRowBtn" type="button" class="btn-sm">+ 행 추가</button>
+        <button id="clearRowsBtn" type="button" class="btn-sm">초기화</button>
       </div>
 
-      <div id="pastePanel" class="card" style="display:none; margin:12px 0; padding:16px; background:var(--slate-50);">
-        <label for="pasteInput" style="display:block; font-weight:700; margin-bottom:6px;">줄 단위 붙여넣기 (쉼표 또는 탭 구분: <code>주문번호, 결제금액, 증빙유형, 과세유형, 배송구분</code>)</label>
-        <textarea id="pasteInput" rows="4" placeholder="2100048192034, 78000, 사업자카드, 과세(10%), 일반&#10;2100048192034, 78000, 사업자카드, 과세(10%), 분리배송 추가행" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-family:monospace; font-size:13px;"></textarea>
+      <div id="pastePanel" class="card" style="display:block; margin:12px 0; padding:16px; background:var(--slate-50);">
+        <label for="pasteInput" style="display:block; font-weight:700; margin-bottom:6px;">자동 추출 붙여넣기 (마이쿠팡 주문목록 Ctrl+A 전체 복사 텍스트, 카드사 CSV 복사, 또는 <code>주문번호, 금액, 증빙, 과세, 배송</code>)</label>
+        <textarea id="pasteInput" rows="4" placeholder="마이쿠팡 주문목록에서 Ctrl+A 후 그대로 붙여넣거나, 카드사 CSV 행 또는 '2100048192034, 78000, 사업자카드' 형식을 입력하세요." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-family:monospace; font-size:13px;"></textarea>
         <div class="cta-row" style="margin-top:10px;">
-          <button id="applyPasteBtn" type="button" class="btn-sm">붙여넣기 행 추가</button>
+          <button id="applyPasteBtn" type="button" class="btn btn-emerald">붙여넣기 자동 추출 적용</button>
           <span id="pasteMsg" style="font-size:12.5px; color:var(--slate-600);"></span>
         </div>
       </div>
@@ -315,20 +317,115 @@
         const panel = document.getElementById("pastePanel");
         panel.style.display = panel.style.display === "none" ? "block" : "none";
       });
-      document.getElementById("applyPasteBtn").addEventListener("click", function () {
-        const lines = (document.getElementById("pasteInput").value || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-        let added = 0;
+      function parseCsvLine(line, sep) {
+        const out = [];
+        let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') { inQ = !inQ; }
+          else if (ch === sep && !inQ) { out.push(cur.trim()); cur = ""; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function inferProofFromText(txt) {
+        if (/현금.*소득|소득공제/.test(txt)) return "현금영수증(소득공제-미전환)";
+        if (/현금.*지출|지출증빙/.test(txt)) return "현금영수증(지출증빙)";
+        if (/미발행|쿠팡캐시|캐시/.test(txt)) return "증빙미발행";
+        return "사업자카드";
+      }
+
+      function parseSmartTextToRows(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text) return [];
+        const lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        const coupangCsvLines = lines.filter(function (l) { return /(쿠팡|coupang|쿠페이|coupay)/i.test(l) && (l.indexOf(",") !== -1 || l.indexOf("\t") !== -1); });
+        if (coupangCsvLines.length > 0) {
+          const parsed = [];
+          const seenSign = new Set();
+          coupangCsvLines.forEach(function (line, idx) {
+            if (/취소|환불/.test(line)) return;
+            const sep = line.indexOf("\t") !== -1 ? "\t" : ",";
+            const cols = parseCsvLine(line, sep);
+            let amt = 0;
+            cols.forEach(function (c) {
+              const cleaned = c.replace(/[₩원,\s]/g, "");
+              if (/^-?\d{3,8}$/.test(cleaned) && !/^202\d{5}$/.test(cleaned)) {
+                const n = Number(cleaned);
+                if (n > 0) amt = n;
+              }
+            });
+            if (!amt) return;
+            const dateCol = cols.find(function (c) { return /20\d{2}[-./]\d{1,2}[-./]\d{1,2}/.test(c); }) || ("CARD-" + (idx + 1));
+            const authCol = cols.find(function (c) { return /^\d{6,12}$/.test(c.replace(/\s+/g, "")); });
+            const oid = authCol || (dateCol.replace(/[^0-9]/g, "") + "-" + (idx + 1));
+            const sig = dateCol.slice(0, 10) + "|" + amt;
+            const delivery = seenSign.has(sig) ? "분리배송 추가행" : "일반";
+            seenSign.add(sig);
+            parsed.push({ orderId: oid, amount: amt, proof: inferProofFromText(line), taxType: /면세/.test(line) ? "면세" : "과세(10%)", delivery: delivery });
+          });
+          if (parsed.length > 0) return parsed;
+        }
+        const orderMatches = Array.from(text.matchAll(/\b(\d{11,22})\b/g));
+        if (orderMatches.length > 0 && !/^\d{10,22}\s*[,\t]/.test(lines[0])) {
+          const parsed = [];
+          for (let i = 0; i < orderMatches.length; i++) {
+            const start = orderMatches[i].index;
+            const end = i + 1 < orderMatches.length ? orderMatches[i + 1].index : Math.min(text.length, start + 500);
+            const seg = text.slice(start, end);
+            const wonMatches = Array.from(seg.matchAll(/([\d,]{3,12})\s*원/g));
+            if (!wonMatches.length) continue;
+            const amt = Number(wonMatches[0][1].replace(/,/g, "")) || 0;
+            if (!amt) continue;
+            parsed.push({ orderId: orderMatches[i][1], amount: amt, proof: inferProofFromText(seg), taxType: /면세/.test(seg) ? "면세" : "과세(10%)", delivery: /분리배송/.test(seg) ? "분리배송 추가행" : "일반" });
+          }
+          if (parsed.length > 0) return parsed;
+        }
+        const structured = [];
         lines.forEach(function (line) {
-          const cols = (line.indexOf("\t") !== -1 ? line.split("\t") : line.split(",")).map(function (c) { return c.trim(); });
-          if (!cols[0]) return;
-          const proof = PROOFS.indexOf(cols[2]) !== -1 ? cols[2] : (cols[2] && cols[2].indexOf("소득") !== -1 ? "현금영수증(소득공제-미전환)" : (cols[2] && cols[2].indexOf("지출") !== -1 ? "현금영수증(지출증빙)" : (cols[2] && cols[2].indexOf("미발행") !== -1 ? "증빙미발행" : "사업자카드")));
-          const taxType = cols[3] && cols[3].indexOf("면세") !== -1 ? "면세" : "과세(10%)";
-          const delivery = cols[4] && cols[4].indexOf("분리") !== -1 ? "분리배송 추가행" : "일반";
-          rows.push({ orderId: cols[0], amount: Number(String(cols[1] || "0").replace(/[^0-9]/g, "")) || 0, proof: proof, taxType: taxType, delivery: delivery });
-          added += 1;
+          const cols = parseCsvLine(line, line.indexOf("\t") !== -1 ? "\t" : ",");
+          if (!cols[0] || /주문번호|승인일자|가맹점/.test(cols[0])) return;
+          const amt = Number(String(cols[1] || "0").replace(/[^0-9]/g, "")) || 0;
+          if (!amt && !/^\d{6,}/.test(cols[0])) return;
+          structured.push({ orderId: cols[0], amount: amt, proof: PROOFS.indexOf(cols[2]) !== -1 ? cols[2] : inferProofFromText(line), taxType: cols[3] && cols[3].indexOf("면세") !== -1 ? "면세" : "과세(10%)", delivery: cols[4] && cols[4].indexOf("분리") !== -1 ? "분리배송 추가행" : "일반" });
         });
-        document.getElementById("pasteMsg").textContent = added + "건이 표에 추가되었습니다.";
-        renderTable();
+        return structured;
+      }
+
+      document.getElementById("uploadCardCsvBtn").addEventListener("click", function () {
+        document.getElementById("cardCsvFileInput").click();
+      });
+      document.getElementById("cardCsvFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const bytes = new Uint8Array(ev.target.result);
+          let decoded = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+          if (decoded.indexOf("\uFFFD") !== -1 || (!/[가-힣]/.test(decoded) && bytes.some(function (b) { return b > 127; }))) {
+            try { decoded = new TextDecoder("euc-kr").decode(bytes); } catch (err) { /* keep utf-8 */ }
+          }
+          const extracted = parseSmartTextToRows(decoded);
+          if (extracted.length > 0) {
+            rows = extracted;
+            renderTable();
+            document.getElementById("pasteMsg").textContent = "파일에서 쿠팡 결제 " + extracted.length + "건 자동 추출 완료!";
+          } else {
+            document.getElementById("pasteMsg").textContent = "파일 내 쿠팡/금액 행을 찾지 못했습니다. 텍스트 붙여넣기를 이용해 보세요.";
+          }
+        };
+        reader.readAsArrayBuffer(file);
+        e.target.value = "";
+      });
+      document.getElementById("applyPasteBtn").addEventListener("click", function () {
+        const extracted = parseSmartTextToRows(document.getElementById("pasteInput").value);
+        if (extracted.length > 0) {
+          rows = rows.concat(extracted);
+          renderTable();
+        }
+        document.getElementById("pasteMsg").textContent = extracted.length + "건이 표에 자동 추출·추가되었습니다.";
       });
       document.getElementById("downloadCsvBtn").addEventListener("click", function () {
         const res = evaluateRows();
