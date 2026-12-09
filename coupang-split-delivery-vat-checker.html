@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무료 쿠팡 분리배송 중복결제 &amp; 1월 부가세 매입세액공제 자가진단기</title>
+  <meta name="description" content="쿠팡 분리배송 중복합산 금액과 1월 25일 제2기 부가세 확정신고 매입세액공제 환급액·소득공제 미전환 누락 위험 세액을 100% 브라우저 로컬에서 무료 진단하고 UTF-8 CSV로 저장하세요." />
+  <link rel="canonical" href="https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="무료 쿠팡 분리배송 중복결제 &amp; 1월 부가세 매입세액공제 자가진단기" />
+  <meta property="og:description" content="분리배송 중복 건수 제거, 예상 부가세 환급액(1/11) 산출, 홈택스 현금영수증 용도변경 누락 위험 점검 및 CSV 미리보기·다운로드." />
+  <meta property="og:url" content="https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"쿠팡 분리배송 중복결제 & 부가세 매입세액공제 자가진단기","url":"https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 중복결제는 부가세 신고 시 어떻게 처리해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"동일 주문번호가 여러 로켓배송 박스로 나뉘어 표시되더라도 결제금액은 고유 주문번호 기준으로 1회만 집계해야 매입세액 과대계상 및 불성실가산세 위험을 막을 수 있습니다."}},{"@type":"Question","name":"쿠팡 현금영수증이 소득공제용으로 발급된 경우 1월 부가세 공제가 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 소득공제용은 부가세 매입세액공제를 받을 수 없으므로 1월 25일 제2기 확정신고 전까지 홈택스 현금영수증 용도변경 메뉴에서 사업자 지출증빙용으로 전환해야 합니다."}},{"@type":"Question","name":"입력한 주문번호나 결제금액이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 중복 제거 계산과 CSV 파일 생성은 100% 사용자의 브라우저 로컬 메모리에서만 실행됩니다."}}]}</script>
+  <style>
+    .kpi-grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:18px 0; }
+    .kpi-box { border:1px solid var(--slate-200); border-radius:12px; padding:16px; background:var(--slate-50); }
+    .kpi-box.emerald { background:var(--emerald-50); border-color:#a7f3d0; }
+    .kpi-box.amber { background:var(--amber-50); border-color:#fde68a; }
+    .kpi-label { font-size:12.5px; font-weight:700; color:var(--slate-600); margin-bottom:4px; }
+    .kpi-val { font-size:24px; font-weight:800; color:var(--slate-900); line-height:1.25; }
+    .kpi-sub { font-size:12.5px; color:var(--slate-600); margin-top:4px; }
+    .tool-table-wrap { overflow-x:auto; border:1px solid var(--slate-200); border-radius:10px; margin:14px 0; }
+    .tool-table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:740px; }
+    .tool-table th, .tool-table td { padding:9px 10px; border-bottom:1px solid var(--slate-200); text-align:left; vertical-align:middle; }
+    .tool-table th { background:var(--slate-100); font-weight:700; color:var(--slate-700); }
+    .tool-table input, .tool-table select { width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; background:#fff; }
+    .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap; }
+    .badge-ok { background:var(--emerald-50); color:#047857; border:1px solid #a7f3d0; }
+    .badge-warn { background:var(--amber-50); color:#b45309; border:1px solid #fde68a; }
+    .badge-dup { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
+    .badge-muted { background:var(--slate-100); color:var(--slate-600); border:1px solid var(--slate-200); }
+    .btn-sm { padding:7px 13px; font-size:13px; border-radius:8px; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:var(--slate-800); }
+    .btn-sm:hover { background:var(--slate-100); }
+    .btn-del { padding:4px 9px; font-size:12px; border-radius:6px; border:1px solid #fecaca; background:#fff5f5; color:#b91c1c; cursor:pointer; font-weight:700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">분리배송 중복결제 &amp; 부가세 자가진단기</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">제품 소개 · Overview</a>
+        <a href="./coupang-split-delivery-vat-checker.html" class="active">분리배송·부가세 진단기</a>
+        <a href="./coupang-excel-download-guide.html">구매내역 엑셀 다운로드</a>
+        <a href="./hometax-vat-guide.html">1월 부가세 홈택스 가이드</a>
+        <a href="./coupang-receipt-expense-guide.html">매출전표·현금영수증 가이드</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>무료 쿠팡 분리배송 중복결제 &amp; 1월 부가세 매입세액공제 자가진단기</h1>
+      <p>제2기 부가가치세 확정신고(1월 25일 마감) 대비 · 분리배송 중복 제거 + 소득공제 미전환 누락 세액 진단 + UTF-8 CSV 다운로드 (100% 브라우저 로컬)</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box blue">
+        <strong>100% 브라우저 로컬 진단:</strong> 입력하신 주문번호와 결제금액은 외부 서버로 일절 전송되지 않습니다. 샘플 5건을 불러와 분리배송 중복 합산과 홈택스 현금영수증 용도변경 누락 세액을 즉시 확인해 보세요.
+      </div>
+      <div class="cta-row" style="margin:14px 0;">
+        <button id="loadSampleBtn" type="button" class="btn btn-primary">샘플 주문 5건 불러오기</button>
+        <button id="addRowBtn" type="button" class="btn-sm">+ 주문 행 추가</button>
+        <button id="clearRowsBtn" type="button" class="btn-sm">전체 초기화</button>
+        <button id="togglePasteBtn" type="button" class="btn-sm">엑셀·텍스트 일괄 붙여넣기 ▾</button>
+      </div>
+
+      <div id="pastePanel" class="card" style="display:none; margin:12px 0; padding:16px; background:var(--slate-50);">
+        <label for="pasteInput" style="display:block; font-weight:700; margin-bottom:6px;">줄 단위 붙여넣기 (쉼표 또는 탭 구분: <code>주문번호, 결제금액, 증빙유형, 과세유형, 배송구분</code>)</label>
+        <textarea id="pasteInput" rows="4" placeholder="2100048192034, 78000, 사업자카드, 과세(10%), 일반&#10;2100048192034, 78000, 사업자카드, 과세(10%), 분리배송 추가행" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-family:monospace; font-size:13px;"></textarea>
+        <div class="cta-row" style="margin-top:10px;">
+          <button id="applyPasteBtn" type="button" class="btn-sm">붙여넣기 행 추가</button>
+          <span id="pasteMsg" style="font-size:12.5px; color:var(--slate-600);"></span>
+        </div>
+      </div>
+
+      <div class="tool-table-wrap">
+        <table class="tool-table" aria-label="쿠팡 주문 입력표">
+          <thead>
+            <tr>
+              <th style="width:170px;">주문번호</th>
+              <th style="width:130px;">결제금액(원)</th>
+              <th style="width:205px;">증빙유형</th>
+              <th style="width:120px;">과세유형</th>
+              <th style="width:145px;">배송구분</th>
+              <th style="width:120px;">진단 상태</th>
+              <th style="width:62px;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="orderRowsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="kpi-grid-3" aria-live="polite">
+        <div class="kpi-box">
+          <div class="kpi-label">① 분리배송 중복 제거 건수 · 금액</div>
+          <div class="kpi-val" id="kpiDedupVal">0건 · ₩0</div>
+          <div class="kpi-sub" id="kpiDedupSub">고유 주문번호 기준 중복 합산 방지액</div>
+        </div>
+        <div class="kpi-box emerald">
+          <div class="kpi-label">② 예상 부가세 매입세액공제 환급액</div>
+          <div class="kpi-val" id="kpiVatVal">₩0</div>
+          <div class="kpi-sub" id="kpiVatSub">적격 과세 합계 ÷ 11 (공급가액 기준 10%)</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-label">③ 공제 누락 위험 세액</div>
+          <div class="kpi-val" id="kpiRiskVal">₩0</div>
+          <div class="kpi-sub" id="kpiRiskSub">소득공제 미전환·증빙미발행 과세분 ÷ 11</div>
+        </div>
+      </div>
+
+      <div id="guidanceBox" class="callout-box amber" style="margin-top:8px;">
+        <strong>홈택스 1월 25일 제2기 확정신고 점검 가이드:</strong> 샘플을 불러오거나 주문을 입력하면 공제 가능 세액과 홈택스 용도변경 대상이 자동으로 계산됩니다.
+      </div>
+
+      <h2>진단 결과 CSV 미리보기 및 다운로드 (UTF-8 BOM)</h2>
+      <div class="cta-row" style="margin:10px 0 14px;">
+        <button id="downloadCsvBtn" type="button" class="btn btn-primary">진단 결과 CSV 미리보기/다운로드 (.csv)</button>
+        <span style="font-size:13px; color:var(--slate-600);">Excel·한셀 한글 깨짐 방지 UTF-8 BOM 포함</span>
+      </div>
+      <div class="tool-table-wrap">
+        <table class="tool-table" aria-label="진단 결과 미리보기표">
+          <thead>
+            <tr>
+              <th>주문번호</th>
+              <th>결제금액</th>
+              <th>공급가액</th>
+              <th>부가세(10%)</th>
+              <th>판정</th>
+              <th>조치 안내</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+      <div class="callout-box" style="margin-top:24px;">
+        <strong>수백 건의 마이쿠팡 주문과 영수증을 수동 입력하지 마세요</strong><br />
+        크롬 확장프로그램으로 원클릭 분리배송 중복 제거 + 홈택스 4시트 엑셀 자동 생성 ($9.99 평생 소장 / 월 20건 무료)
+        <div class="cta-row" style="margin-top:14px;">
+          <a href="https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb" class="btn btn-emerald" target="_blank" rel="noopener">Chrome 웹 스토어 무료 설치 (월 20건 무료) →</a>
+          <a href="https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557" class="btn btn-primary" target="_blank" rel="noopener">평생 소장 Pro ($9.99 1회 결제) ↗</a>
+          <a href="./hometax-vat-guide.html" class="btn-sm" style="text-decoration:none;">홈택스 선택불공제 가이드 →</a>
+        </div>
+      </div>
+
+      <h2>자주 묻는 질문 (1월 부가세 확정신고 &amp; 분리배송)</h2>
+      <ul>
+        <li><strong>분리배송 주문이 2~3박스로 나뉘면 왜 중복 합산되나요?</strong> 마이쿠팡 화면이나 수기 복붙 시 배송 박스마다 주문총결제액이 반복 표시되기 때문입니다. 반드시 고유 주문번호당 1회만 집계해야 매입세액 과다신고를 피할 수 있습니다.</li>
+        <li><strong>현금영수증(소득공제-미전환) 건은 어떻게 구제하나요?</strong> 홈택스 <code>조회/발급 → 현금영수증 수정 → 사업자용(지출증빙) 용도변경</code>에서 1월 25일 제2기 확정신고 마감 전까지 사업자등록번호 기준으로 전환하면 매입세액공제가 가능합니다.</li>
+        <li><strong>면세 품목(농축수산물·도서 등)은 왜 부가세가 0원인가요?</strong> 면세 재화는 매입 시 부가세를 부담하지 않으므로 부가세 환급 대상(1/11)에서는 제외되며, 종합소득세·법인세 필요경비로만 반영됩니다.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">제품 홈</a> · <a href="./coupang-excel-download-guide.html" style="color: #93c5fd;">엑셀 다운로드 가이드</a> · <a href="./hometax-vat-guide.html" style="color: #93c5fd;">홈택스 가이드</a> · <a href="./coupang-receipt-expense-guide.html" style="color: #93c5fd;">매출전표·현금영수증 가이드</a> · <a href="./privacy.html" style="color: #93c5fd;">개인정보처리방침</a> · 문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;">© 2026 Coupang Expense Reconciler Developer. Independent accounting utility, not affiliated with Coupang Corp.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SAMPLE_ROWS = [
+        { orderId: "2100048192034", amount: 78000, proof: "사업자카드", taxType: "과세(10%)", delivery: "일반" },
+        { orderId: "2100048192034", amount: 78000, proof: "사업자카드", taxType: "과세(10%)", delivery: "분리배송 추가행" },
+        { orderId: "2100051029384", amount: 55000, proof: "현금영수증(소득공제-미전환)", taxType: "과세(10%)", delivery: "일반" },
+        { orderId: "2100063310492", amount: 44000, proof: "증빙미발행", taxType: "과세(10%)", delivery: "일반" },
+        { orderId: "2100079182736", amount: 32000, proof: "사업자카드", taxType: "면세", delivery: "일반" }
+      ];
+      const PROOFS = ["사업자카드", "현금영수증(지출증빙)", "현금영수증(소득공제-미전환)", "증빙미발행"];
+      const TAXES = ["과세(10%)", "면세"];
+      const DELIVERIES = ["일반", "분리배송 추가행"];
+      let rows = [];
+
+      const tbody = document.getElementById("orderRowsBody");
+      const previewBody = document.getElementById("previewBody");
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function makeSelect(options, current, cls, idx) {
+        return '<select class="' + cls + '" data-idx="' + idx + '">' +
+          options.map(function (o) {
+            return '<option value="' + esc(o) + '"' + (o === current ? " selected" : "") + '>' + esc(o) + "</option>";
+          }).join("") + "</select>";
+      }
+
+      function evaluateRows() {
+        const seen = new Set();
+        let dedupCount = 0, dedupAmount = 0, eligibleTaxable = 0, riskConvertTaxable = 0, riskMissingTaxable = 0;
+        const evaluated = rows.map(function (r) {
+          const orderId = (r.orderId || "").trim();
+          const amt = Math.max(0, Math.round(Number(r.amount) || 0));
+          const isDup = r.delivery === "분리배송 추가행" || (orderId !== "" && seen.has(orderId));
+          if (orderId !== "" && !isDup) seen.add(orderId);
+          if (isDup) {
+            dedupCount += 1;
+            dedupAmount += amt;
+            return { row: r, amt: amt, status: "중복 제외", badge: "badge-dup", supply: 0, vat: 0, note: "동일 주문번호 분리배송 추가행 — 결제액 이중합산 제외" };
+          }
+          if (r.taxType === "면세") {
+            return { row: r, amt: amt, status: "면세(부가세 0원)", badge: "badge-muted", supply: amt, vat: 0, note: "면세 품목 — 부가세 공제 없음(경비만 반영)" };
+          }
+          const vat = Math.round(amt / 11);
+          const supply = amt - vat;
+          if (r.proof === "사업자카드" || r.proof === "현금영수증(지출증빙)") {
+            eligibleTaxable += amt;
+            return { row: r, amt: amt, status: "공제 가능", badge: "badge-ok", supply: supply, vat: vat, note: r.proof === "사업자카드" ? "홈택스 선택불공제 → 공제 전환 확인" : "적격 지출증빙 매입세액공제 가능" };
+          }
+          if (r.proof === "현금영수증(소득공제-미전환)") {
+            riskConvertTaxable += amt;
+            return { row: r, amt: amt, status: "용도변경 필요", badge: "badge-warn", supply: supply, vat: vat, note: "홈택스 현금영수증 사업자(지출증빙) 용도변경 필수" };
+          }
+          riskMissingTaxable += amt;
+          return { row: r, amt: amt, status: "증빙 확인필요", badge: "badge-warn", supply: supply, vat: vat, note: "마이쿠팡 주문상세에서 전표·현금영수증 발급 여부 확인" };
+        });
+        return { evaluated: evaluated, dedupCount: dedupCount, dedupAmount: dedupAmount, eligibleVat: Math.round(eligibleTaxable / 11), riskConvertVat: Math.round(riskConvertTaxable / 11), riskMissingVat: Math.round(riskMissingTaxable / 11), totalRiskVat: Math.round((riskConvertTaxable + riskMissingTaxable) / 11) };
+      }
+      function renderResultsOnly() {
+        const res = evaluateRows();
+        document.getElementById("kpiDedupVal").textContent = res.dedupCount + "건 · ₩" + res.dedupAmount.toLocaleString();
+        document.getElementById("kpiDedupSub").textContent = res.dedupCount > 0 ? "분리배송 2~3배 중복 합산 오류 " + res.dedupCount + "건 차단" : "현재 중복 제외된 분리배송 추가행 없음";
+        document.getElementById("kpiVatVal").textContent = "₩" + res.eligibleVat.toLocaleString();
+        document.getElementById("kpiRiskVal").textContent = "₩" + res.totalRiskVat.toLocaleString();
+        document.getElementById("kpiRiskSub").textContent = "소득공제 미전환 ₩" + res.riskConvertVat.toLocaleString() + " + 증빙미발행 ₩" + res.riskMissingVat.toLocaleString();
+
+        const guidance = document.getElementById("guidanceBox");
+        if (res.totalRiskVat > 0) {
+          guidance.innerHTML = "<strong>홈택스 1월 25일 제2기 확정신고 즉시 조치 안내:</strong> 총 <strong>₩" + res.totalRiskVat.toLocaleString() + "</strong>의 매입세액이 누락 위험 상태입니다. " +
+            (res.riskConvertVat > 0 ? "① <code>현금영수증(소득공제-미전환)</code>분(₩" + res.riskConvertVat.toLocaleString() + ")은 홈택스 <code>조회/발급 → 현금영수증 수정 → 사업자용(지출증빙) 용도변경</code>에서 1월 25일 전까지 전환하세요. " : "") +
+            (res.riskMissingVat > 0 ? "② <code>증빙미발행</code> 과세분(₩" + res.riskMissingVat.toLocaleString() + ")은 마이쿠팡 거래내역에서 카드전표·지출증빙 발급 상태를 확인하세요." : "");
+        } else {
+          guidance.innerHTML = "<strong>홈택스 1월 25일 제2기 확정신고 점검 완료:</strong> 누락 위험 세액이 없습니다. 사업자카드 건은 홈택스 <code>사업용신용카드 매입세액 공제 확인</code>에서 쿠팡(전자상거래) <code>선택불공제 → 공제</code> 전환 여부를 최종 확인하세요.";
+        }
+
+        const badges = tbody.querySelectorAll(".row-status-cell");
+        res.evaluated.forEach(function (item, idx) {
+          if (badges[idx]) badges[idx].innerHTML = '<span class="badge ' + item.badge + '">' + esc(item.status) + "</span>";
+        });
+
+        previewBody.innerHTML = res.evaluated.map(function (item) {
+          return "<tr><td><code>" + esc(item.row.orderId || "-") + "</code></td><td>₩" + item.amt.toLocaleString() + "</td><td>₩" + item.supply.toLocaleString() + "</td><td>₩" + item.vat.toLocaleString() + '</td><td><span class="badge ' + item.badge + '">' + esc(item.status) + "</span></td><td>" + esc(item.note) + "</td></tr>";
+        }).join("") || '<tr><td colspan="6" style="text-align:center;color:#64748b;">주문을 입력하거나 샘플을 불러와 주세요.</td></tr>';
+        return res;
+      }
+
+      function renderTable() {
+        tbody.innerHTML = rows.map(function (r, idx) {
+          return "<tr>" +
+            '<td><input type="text" class="inp-oid" data-idx="' + idx + '" value="' + esc(r.orderId) + '" placeholder="주문번호" /></td>' +
+            '<td><input type="number" class="inp-amt" data-idx="' + idx + '" value="' + esc(r.amount) + '" min="0" step="100" /></td>' +
+            "<td>" + makeSelect(PROOFS, r.proof, "inp-proof", idx) + "</td>" +
+            "<td>" + makeSelect(TAXES, r.taxType, "inp-tax", idx) + "</td>" +
+            "<td>" + makeSelect(DELIVERIES, r.delivery, "inp-del", idx) + "</td>" +
+            '<td class="row-status-cell"></td>' +
+            '<td><button type="button" class="btn-del" data-idx="' + idx + '">삭제</button></td>' +
+            "</tr>";
+        }).join("");
+        renderResultsOnly();
+      }
+
+      tbody.addEventListener("input", function (e) {
+        const idx = Number(e.target.getAttribute("data-idx"));
+        if (Number.isNaN(idx) || !rows[idx]) return;
+        if (e.target.classList.contains("inp-oid")) rows[idx].orderId = e.target.value;
+        if (e.target.classList.contains("inp-amt")) rows[idx].amount = e.target.value;
+        renderResultsOnly();
+      });
+
+      tbody.addEventListener("change", function (e) {
+        const idx = Number(e.target.getAttribute("data-idx"));
+        if (Number.isNaN(idx) || !rows[idx]) return;
+        if (e.target.classList.contains("inp-proof")) rows[idx].proof = e.target.value;
+        if (e.target.classList.contains("inp-tax")) rows[idx].taxType = e.target.value;
+        if (e.target.classList.contains("inp-del")) rows[idx].delivery = e.target.value;
+        renderResultsOnly();
+      });
+
+      tbody.addEventListener("click", function (e) {
+        if (!e.target.classList.contains("btn-del")) return;
+        const idx = Number(e.target.getAttribute("data-idx"));
+        rows.splice(idx, 1);
+        renderTable();
+      });
+
+      document.getElementById("loadSampleBtn").addEventListener("click", function () {
+        rows = SAMPLE_ROWS.map(function (r) { return Object.assign({}, r); });
+        renderTable();
+      });
+      document.getElementById("addRowBtn").addEventListener("click", function () {
+        rows.push({ orderId: "21000" + String(Math.floor(10000000 + Math.random() * 89999999)), amount: 33000, proof: "사업자카드", taxType: "과세(10%)", delivery: "일반" });
+        renderTable();
+      });
+      document.getElementById("clearRowsBtn").addEventListener("click", function () {
+        rows = [];
+        renderTable();
+      });
+      document.getElementById("togglePasteBtn").addEventListener("click", function () {
+        const panel = document.getElementById("pastePanel");
+        panel.style.display = panel.style.display === "none" ? "block" : "none";
+      });
+      document.getElementById("applyPasteBtn").addEventListener("click", function () {
+        const lines = (document.getElementById("pasteInput").value || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        let added = 0;
+        lines.forEach(function (line) {
+          const cols = (line.indexOf("\t") !== -1 ? line.split("\t") : line.split(",")).map(function (c) { return c.trim(); });
+          if (!cols[0]) return;
+          const proof = PROOFS.indexOf(cols[2]) !== -1 ? cols[2] : (cols[2] && cols[2].indexOf("소득") !== -1 ? "현금영수증(소득공제-미전환)" : (cols[2] && cols[2].indexOf("지출") !== -1 ? "현금영수증(지출증빙)" : (cols[2] && cols[2].indexOf("미발행") !== -1 ? "증빙미발행" : "사업자카드")));
+          const taxType = cols[3] && cols[3].indexOf("면세") !== -1 ? "면세" : "과세(10%)";
+          const delivery = cols[4] && cols[4].indexOf("분리") !== -1 ? "분리배송 추가행" : "일반";
+          rows.push({ orderId: cols[0], amount: Number(String(cols[1] || "0").replace(/[^0-9]/g, "")) || 0, proof: proof, taxType: taxType, delivery: delivery });
+          added += 1;
+        });
+        document.getElementById("pasteMsg").textContent = added + "건이 표에 추가되었습니다.";
+        renderTable();
+      });
+      document.getElementById("downloadCsvBtn").addEventListener("click", function () {
+        const res = evaluateRows();
+        const header = ["주문번호", "결제금액(원)", "증빙유형", "과세유형", "배송구분", "공급가액(원)", "부가세(원)", "진단판정", "조치안내"];
+        const csvCell = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+        const lines = [header.map(csvCell).join(",")].concat(res.evaluated.map(function (item) {
+          return [item.row.orderId, item.amt, item.row.proof, item.row.taxType, item.row.delivery, item.supply, item.vat, item.status, item.note].map(csvCell).join(",");
+        }));
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "coupang_vat_self_check.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      rows = SAMPLE_ROWS.map(function (r) { return Object.assign({}, r); });
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

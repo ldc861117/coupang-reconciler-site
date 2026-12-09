@@ -5,6 +5,7 @@
 - 🧩 **Chrome 웹 스토어 공식 설치 (무료 시작)**: https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb
 - 🔑 **평생 소장 Pro 라이선스 ($9.99 1회 결제)**: https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557
 - 🌐 **공식 제품 홈페이지**: https://coupang.metamirror.club/
+- 🧮 **무료 쿠팡 분리배송 중복결제 & 1월 부가세 매입세액공제 자가진단기**: https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html
 - 📘 **2027년 1월 부가세 확정신고·홈택스 선택불공제 실무 가이드 & 미니 계산기**: https://coupang.metamirror.club/hometax-vat-guide.html
 - 🔒 **개인정보처리방침 (서버 전송 ZERO)**: https://coupang.metamirror.club/privacy.html
 - 💳 **14일 환불 정책**: https://coupang.metamirror.club/refund.html
