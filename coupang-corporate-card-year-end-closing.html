@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 12월 법인·개인사업자 결산: 쿠팡(쿠팡페이) 법인카드 청구금액 불일치·부분취소·쿠팡캐시 대사 실무 가이드</title>
+  <meta name="description" content="12월 연말 결산 시즌에 쿠팡페이 법인카드 청구내역과 마이쿠팡 주문내역 합계가 안 맞는 3가지 원인(분리배송 중복합산·쿠팡캐시 혼합결제·부분취소 익월 환불)과 5년 보관용 세무사 제출 엑셀 정리법." />
+  <link rel="canonical" href="https://coupang.metamirror.club/coupang-corporate-card-year-end-closing.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 법인카드 청구금액과 마이쿠팡 화면 합계가 안 맞는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"로켓배송 분리배송으로 동일 주문번호가 여러 번 표시되거나, 쿠팡캐시·적립금 혼합결제 차액, 부분취소·반품 환불의 월말 시차 때문에 금액 차이가 발생합니다."}},{"@type":"Question","name":"AI 요약본 대신 세무사가 4시트 엑셀과 개별 품목 증빙을 요구하는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"국세청 부가가치세 기본통칙 46-88-1 및 법인세 경비 적격 증빙 기준상 품목·단가·수량과 매출전표 링크가 확인되는 원장 기록을 5년간 보관해야 하기 때문입니다."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">₩</span>
+        <span>
+          <span class="brand-title">쿠팡 구매내역·증빙 엑셀 정리기</span>
+          <span class="brand-sub">Coupang Expense &amp; Receipt Excel Reconciler</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">제품 소개 · Overview</a>
+        <a href="./coupang-excel-download-guide.html">구매내역 엑셀 다운로드</a>
+        <a href="./coupang-split-delivery-vat-checker.html">분리배송·부가세 진단기</a>
+        <a href="./hometax-vat-guide.html">1월 부가세 홈택스 가이드</a>
+        <a href="./coupang-corporate-card-year-end-closing.html" class="active">12월 법인카드 결산 가이드</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>2026년 12월 법인·개인사업자 결산: 쿠팡(쿠팡페이) 법인카드 청구금액 불일치·부분취소·쿠팡캐시 대사 실무 가이드</h1>
+      <p>연말 결산 마감 및 1월 부가가치세 확정신고 대비 · 쿠팡페이 PG 전표 vs 마이쿠팡 주문내역 1원 단위 일치 루틴</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box amber">
+        <strong>12월 결산에서 가장 자주 막히는 포인트:</strong><br />
+        카드사 명세서에는 <code>쿠팡(쿠팡페이)</code> 또는 <code>쿠팡주식회사</code> 단일 청구금액만 찍히고 품목이 나오지 않습니다. 반면 마이쿠팡 주문목록에서 금액을 그대로 복사하면 <strong>분리배송 중복합산 · 쿠팡캐시 차액 · 부분취소 시차</strong> 때문에 결산 합계가 어긋납니다.
+      </div>
+
+      <h2>1. 법인카드 명세서와 마이쿠팡 합계가 어긋나는 3가지 원인</h2>
+      <ul>
+        <li><strong>원인 ① 분리배송(다박스) 중복 합산:</strong> 하나의 주문번호(<code>Order ID</code>)가 로켓배송 2~4개 박스로 나뉘면 각 박스 카드마다 총 결제금액이 반복 표기되어 장부가 2~3배 부풀려집니다.</li>
+        <li><strong>원인 ② 쿠팡캐시·적립금 혼합 결제:</strong> 카드 명세서에는 <code>주문총결제액 - 쿠팡캐시 사용액 = 실카드결제액</code>만 청구되므로 캐시를 빼지 않으면 전표와 불일치합니다.</li>
+        <li><strong>원인 ③ 월말 부분취소 및 익월 환불 시차:</strong> 12월 말 결제 후 일부 품목만 취소·반품하면 카드사 취소 매입이 1월로 넘어가 <code>[확인필요]</code> 별도 대사가 필요합니다.</li>
+      </ul>
+
+      <h2>2. 세무사가 단순 요약 대신 검증 가능한 4시트 엑셀을 요구하는 이유</h2>
+      <p>
+        연말 결산과 홈택스 <code>[선택불공제 → 공제]</code> 전환에는 <strong>주문번호·품목·실카드결제액·매출전표 링크가 감사 가능하게 연결된 5년 보관용 원장</strong>이 필수입니다. 매월 구독료를 내는 무거운 ERP 대신, PC 브라우저에서 100% 로컬로 4시트 엑셀(<code>.xls</code>)을 뽑고 필요할 때만 <code>$9.99</code> 1회 결제 평생 소장 라이선스로 무제한 마감할 수 있습니다.
+      </p>
+
+      <h2>3. 법인카드 명세서 vs 마이쿠팡 주문합계 불일치 역산 계산기 (100% 브라우저 계산)</h2>
+      <div class="card" style="margin: 14px 0;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+          <label>카드명세서 청구합계 (원)<br /><input id="cardTotal" type="number" value="1240000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>마이쿠팡 화면 단순합계 (원)<br /><input id="screenSum" type="number" value="1595000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>쿠팡캐시 사용합계 (원)<br /><input id="cashUsed" type="number" value="45000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>부분취소·환불액 (원)<br /><input id="partialRefund" type="number" value="60000" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+        </div>
+        <div id="reconOut" style="margin-top:12px; padding:10px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; font-weight:700; color:#065f46;"></div>
+      </div>
+      <h2>4. 12월 법인·개인사업자 5분 결산 체크리스트</h2>
+      <ol>
+        <li>PC 마이쿠팡(<code>mc.coupang.com</code>) 주문내역에서 <strong>[쿠팡 구매내역·증빙 엑셀 정리기]</strong>를 실행해 4시트 통합 엑셀(<code>.xls</code>)을 추출합니다.</li>
+        <li><code>[주문요약]</code> 시트의 <strong>실카드결제액</strong> 합계를 법인카드 12월 청구합계와 대조하고, 부분취소·미확정 주문은 <code>[확인필요]</code> 시트에서 1분 만에 분리합니다.</li>
+        <li>업무용/개인용 태깅 후 매출전표 링크가 포함된 4시트 엑셀과 무료 <a href="./coupang-split-delivery-vat-checker.html"><strong>분리배송·부가세 자가진단기</strong></a> 결과를 세무사에게 전달합니다.</li>
+      </ol>
+
+      <div class="cta-row" style="margin-top:20px;">
+        <a href="https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb" class="btn btn-emerald" target="_blank" rel="noopener">Chrome 웹 스토어 무료 설치 (5건/월 무료) →</a>
+        <a href="./coupang-split-delivery-vat-checker.html" class="btn btn-primary">무료 카드 CSV · 분리배송 자가진단기 →</a>
+        <a href="./hometax-vat-guide.html" class="btn btn-primary">홈택스 선택불공제 가이드 →</a>
+        <a href="https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557" class="btn btn-primary" target="_blank" rel="noopener">평생 소장 Pro ($9.99 1회 결제) →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">제품 소개</a> · <a href="./coupang-split-delivery-vat-checker.html" style="color: #93c5fd;">분리배송 진단기</a> · <a href="./hometax-vat-guide.html" style="color: #93c5fd;">홈택스 가이드</a> · <a href="./privacy.html" style="color: #93c5fd;">개인정보처리방침</a> · 문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;"><strong>비공식 독립 도구 및 세무 면책 고지:</strong> 본 도구는 쿠팡(주)와 제휴·승인 관계가 없는 100% 브라우저 로컬 스프레드시트 정리 보조 도구이며 세무대리 또는 세무 자문을 대체하지 않습니다. 최종 신고 적격 여부는 담당 세무사 또는 국세청 기준을 확인하세요. © 2026 Coupang Expense Reconciler Developer.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function calc() {
+        var card = Math.max(0, Number(document.getElementById("cardTotal").value || 0));
+        var screen = Math.max(0, Number(document.getElementById("screenSum").value || 0));
+        var cash = Math.max(0, Number(document.getElementById("cashUsed").value || 0));
+        var refund = Math.max(0, Number(document.getElementById("partialRefund").value || 0));
+        var adjusted = Math.max(0, screen - cash - refund);
+        var dupGap = adjusted - card;
+        var msg = "쿠팡캐시·환불 차감 후 금액: ₩" + adjusted.toLocaleString() + " vs 카드명세서: ₩" + card.toLocaleString();
+        msg += dupGap > 0
+          ? " | 잔여 과대오차(분리배송 중복 의심): +₩" + dupGap.toLocaleString()
+          : dupGap < 0
+            ? " | 미수령 익월 전표·시차 차액: ₩" + dupGap.toLocaleString()
+            : " | 1원 단위 일치 완료";
+        document.getElementById("reconOut").textContent = msg;
+      }
+      ["cardTotal", "screenSum", "cashUsed", "partialRefund"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calc);
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>
