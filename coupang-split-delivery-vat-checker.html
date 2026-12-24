@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>무료 쿠팡 분리배송 중복결제 &amp; 1월 부가세 매입세액공제 자가진단기</title>
-  <meta name="description" content="쿠팡 분리배송 중복합산 금액과 1월 25일 제2기 부가세 확정신고 매입세액공제 환급액·소득공제 미전환 누락 위험 세액을 100% 브라우저 로컬에서 무료 진단하고 UTF-8 CSV로 저장하세요." />
+  <meta name="description" content="쿠팡 분리배송 중복합산 금액과 제2기 부가세 신고 전 과세분 부가세 산술 미리보기(÷11)·현금영수증 증빙 구분을 100% 브라우저 로컬에서 무료 점검하고 UTF-8 CSV로 저장하세요." />
   <link rel="canonical" href="https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="무료 쿠팡 분리배송 중복결제 &amp; 1월 부가세 매입세액공제 자가진단기" />
-  <meta property="og:description" content="분리배송 중복 건수 제거, 예상 부가세 환급액(1/11) 산출, 홈택스 현금영수증 용도변경 누락 위험 점검 및 CSV 미리보기·다운로드." />
+  <meta property="og:title" content="무료 쿠팡 분리배송 중복결제 &amp; 부가세 산술 미리보기 자가진단기" />
+  <meta property="og:description" content="분리배송 중복 건수 제거, 과세분 부가세 산술 미리보기(1/11), 현금영수증 증빙 유형 점검 및 CSV 미리보기·다운로드." />
   <meta property="og:url" content="https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html" />
   <link rel="stylesheet" href="./styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"쿠팡 분리배송 중복결제 & 부가세 매입세액공제 자가진단기","url":"https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 중복결제는 부가세 신고 시 어떻게 처리해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"동일 주문번호가 여러 로켓배송 박스로 나뉘어 표시되더라도 결제금액은 고유 주문번호 기준으로 1회만 집계해야 매입세액 과대계상 및 불성실가산세 위험을 막을 수 있습니다."}},{"@type":"Question","name":"쿠팡 현금영수증이 소득공제용으로 발급된 경우 1월 부가세 공제가 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 소득공제용은 부가세 매입세액공제를 받을 수 없으므로 1월 25일 제2기 확정신고 전까지 홈택스 현금영수증 용도변경 메뉴에서 사업자 지출증빙용으로 전환해야 합니다."}},{"@type":"Question","name":"입력한 주문번호나 결제금액이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 중복 제거 계산과 CSV 파일 생성은 100% 사용자의 브라우저 로컬 메모리에서만 실행됩니다."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"쿠팡 분리배송 중복결제 & 부가세 산술 미리보기 진단기","url":"https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 중복결제는 장부 정리 시 어떻게 처리하나요?","acceptedAnswer":{"@type":"Answer","text":"동일 주문번호가 여러 로켓배송 박스로 나뉘어 표시되더라도 결제금액은 고유 주문번호 기준으로 1회만 집계해야 이중 합산을 막을 수 있습니다. 최종 신고 반영 여부는 담당 세무사와 확인하세요."}},{"@type":"Question","name":"쿠팡 현금영수증이 소득공제용으로 발급된 경우 부가세 신고 전 무엇을 확인해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로 사업자 지출증빙용 전환 여부와 품목의 사업 관련성을 점검해야 하며, 용도변경 기한 및 실제 매입세액 공제 가능 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"입력한 주문번호나 결제금액이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 중복 제거 계산과 CSV 파일 생성은 100% 사용자의 브라우저 로컬 메모리에서만 실행됩니다."}}]}</script>
   <style>
     .kpi-grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:18px 0; }
     .kpi-box { border:1px solid var(--slate-200); border-radius:12px; padding:16px; background:var(--slate-50); }
@@ -68,6 +68,9 @@
 
   <main class="container">
     <article class="legal-body">
+      <div class="callout-box amber">
+        <strong>비공식 독립 도구 및 산술 미리보기 면책 고지:</strong> 본 진단기는 쿠팡(주)(Coupang Corp.) 및 국세청(홈택스)과 제휴·승인·후원 관계가 없는 독립 제3자 정산 보조 도구입니다. 화면의 세액 수치는 입력 금액에 대한 단순 산술 미리보기(<code>÷ 11</code>)일 뿐 국세청 확정 환급액이나 세무·회계·법률 자문이 아닙니다. 실제 매입세액 공제 가능 여부와 신고 금액은 반드시 담당 <strong>세무사</strong>와 확인하시기 바랍니다.
+      </div>
       <div class="callout-box blue">
         <strong>100% 브라우저 로컬 진단:</strong> 입력하신 주문번호·카드 승인내역은 외부 서버로 일절 전송되지 않습니다. <strong>카드사 이용내역 CSV를 업로드</strong>하거나 <strong>마이쿠팡 주문목록 화면을 전체 복사(Ctrl+A → Ctrl+V)</strong>하면 쿠팡 결제건과 분리배송·공제 누락 세액을 자동 추출합니다.
       </div>
@@ -113,14 +116,14 @@
           <div class="kpi-sub" id="kpiDedupSub">고유 주문번호 기준 중복 합산 방지액</div>
         </div>
         <div class="kpi-box emerald">
-          <div class="kpi-label">② 예상 부가세 매입세액공제 환급액</div>
+          <div class="kpi-label">② 과세분 부가세 산술 미리보기 (확정 환급액 아님)</div>
           <div class="kpi-val" id="kpiVatVal">₩0</div>
-          <div class="kpi-sub" id="kpiVatSub">적격 과세 합계 ÷ 11 (공급가액 기준 10%)</div>
+          <div class="kpi-sub" id="kpiVatSub">단순 산술 미리보기(÷ 11) · 공제 적격은 세무사 확인 필수</div>
         </div>
         <div class="kpi-box amber">
-          <div class="kpi-label">③ 공제 누락 위험 세액</div>
+          <div class="kpi-label">③ 증빙 재점검 대상 세액 (산술 미리보기)</div>
           <div class="kpi-val" id="kpiRiskVal">₩0</div>
-          <div class="kpi-sub" id="kpiRiskSub">소득공제 미전환·증빙미발행 과세분 ÷ 11</div>
+          <div class="kpi-sub" id="kpiRiskSub">소득공제 미전환·증빙미발행 과세분 ÷ 11 참고값</div>
         </div>
       </div>
 
@@ -178,7 +181,7 @@
     <div class="container">
       <div class="disclaimer-bar" style="padding-top: 0;">
         <p><a href="./index.html" style="color: #93c5fd;">제품 홈</a> · <a href="./coupang-excel-download-guide.html" style="color: #93c5fd;">엑셀 다운로드 가이드</a> · <a href="./hometax-vat-guide.html" style="color: #93c5fd;">홈택스 가이드</a> · <a href="./coupang-receipt-expense-guide.html" style="color: #93c5fd;">매출전표·현금영수증 가이드</a> · <a href="./privacy.html" style="color: #93c5fd;">개인정보처리방침</a> · 문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
-        <p style="margin-top: 8px;">© 2026 Coupang Expense Reconciler Developer. Independent accounting utility, not affiliated with Coupang Corp.</p>
+        <p style="margin-top: 8px;"><strong>비공식 독립 제3자 도구 및 세무 면책 고지:</strong> 본 웹사이트와 확장 프로그램은 쿠팡(주)(Coupang Corp.), 국세청(홈택스/HomeTax) 및 회계 소프트웨어사와 제휴·후원·승인 관계가 없는 독립 정산 보조 도구입니다. 모든 계산 결과는 산술 미리보기일 뿐 세무·회계·법률 자문이 아니며, 최종 부가세 신고 및 매입세액 공제 적격 여부는 반드시 담당 세무사와 확인하세요. © 2026 MetaMirror Tools.</p>
       </div>
     </div>
   </footer>
@@ -235,7 +238,7 @@
           }
           if (r.proof === "현금영수증(소득공제-미전환)") {
             riskConvertTaxable += amt;
-            return { row: r, amt: amt, status: "용도변경 필요", badge: "badge-warn", supply: supply, vat: vat, note: "홈택스 현금영수증 사업자(지출증빙) 용도변경 필수" };
+            return { row: r, amt: amt, status: "용도구분 확인", badge: "badge-warn", supply: supply, vat: vat, note: "현금영수증 지출증빙 전환 가능 여부 및 공제 적격을 담당 세무사와 확인" };
           }
           riskMissingTaxable += amt;
           return { row: r, amt: amt, status: "증빙 확인필요", badge: "badge-warn", supply: supply, vat: vat, note: "마이쿠팡 주문상세에서 전표·현금영수증 발급 여부 확인" };
@@ -248,15 +251,15 @@
         document.getElementById("kpiDedupSub").textContent = res.dedupCount > 0 ? "분리배송 2~3배 중복 합산 오류 " + res.dedupCount + "건 차단" : "현재 중복 제외된 분리배송 추가행 없음";
         document.getElementById("kpiVatVal").textContent = "₩" + res.eligibleVat.toLocaleString();
         document.getElementById("kpiRiskVal").textContent = "₩" + res.totalRiskVat.toLocaleString();
-        document.getElementById("kpiRiskSub").textContent = "소득공제 미전환 ₩" + res.riskConvertVat.toLocaleString() + " + 증빙미발행 ₩" + res.riskMissingVat.toLocaleString();
+        document.getElementById("kpiRiskSub").textContent = "소득공제 미전환 ₩" + res.riskConvertVat.toLocaleString() + " + 증빙미발행 ₩" + res.riskMissingVat.toLocaleString() + " (산술 참고값)";
 
         const guidance = document.getElementById("guidanceBox");
         if (res.totalRiskVat > 0) {
-          guidance.innerHTML = "<strong>홈택스 1월 25일 제2기 확정신고 즉시 조치 안내:</strong> 총 <strong>₩" + res.totalRiskVat.toLocaleString() + "</strong>의 매입세액이 누락 위험 상태입니다. " +
-            (res.riskConvertVat > 0 ? "① <code>현금영수증(소득공제-미전환)</code>분(₩" + res.riskConvertVat.toLocaleString() + ")은 홈택스 <code>조회/발급 → 현금영수증 수정 → 사업자용(지출증빙) 용도변경</code>에서 1월 25일 전까지 전환하세요. " : "") +
+          guidance.innerHTML = "<strong>증빙 재점검 참고 안내 (산술 미리보기):</strong> 과세 입력분 중 약 <strong>₩" + res.totalRiskVat.toLocaleString() + "</strong>(<code>÷ 11</code> 단순 계산값)이 증빙 재확인 대상으로 분류되었습니다. " +
+            (res.riskConvertVat > 0 ? "① <code>현금영수증(소득공제-미전환)</code>분(₩" + res.riskConvertVat.toLocaleString() + ")은 지출증빙 용도변경 가능 기한과 공제 적격 여부를 담당 <strong>세무사</strong>와 확인하세요. " : "") +
             (res.riskMissingVat > 0 ? "② <code>증빙미발행</code> 과세분(₩" + res.riskMissingVat.toLocaleString() + ")은 마이쿠팡 거래내역에서 카드전표·지출증빙 발급 상태를 확인하세요." : "");
         } else {
-          guidance.innerHTML = "<strong>홈택스 1월 25일 제2기 확정신고 점검 완료:</strong> 누락 위험 세액이 없습니다. 사업자카드 건은 홈택스 <code>사업용신용카드 매입세액 공제 확인</code>에서 쿠팡(전자상거래) <code>선택불공제 → 공제</code> 전환 여부를 최종 확인하세요.";
+          guidance.innerHTML = "<strong>증빙 구분 점검 완료 (산술 미리보기):</strong> 미전환·미발행으로 표시된 행이 없습니다. 실제 매입세액 공제 전환 가능 여부와 신고 금액은 반드시 담당 <strong>세무사</strong>의 검토를 거쳐 확정하시기 바랍니다.";
         }
 
         const badges = tbody.querySelectorAll(".row-status-cell");

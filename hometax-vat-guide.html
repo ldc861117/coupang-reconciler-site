@@ -40,9 +40,12 @@
 
   <main class="container">
     <article class="legal-body">
+      <div class="callout-box blue">
+        <strong>비공식 독립 도구 및 세무 면책 고지 (Independent Tool &amp; Tax Disclaimer):</strong> 본 페이지와 확장 프로그램은 쿠팡(주)(Coupang Corp.) 및 국세청(홈택스)·회계 소프트웨어사와 제휴·승인·후원 관계가 없는 독립 제3자 정산 보조 도구입니다. 제공되는 계산기와 안내는 단순 산술 대사 참고용이며 세무사법상 세무대리나 세무·회계·법률 자문이 아닙니다. 실제 매입세액 공제 전환 가능 여부와 장부·증빙 보관 요건은 반드시 담당 <strong>세무사</strong>와 확인하시기 바랍니다.
+      </div>
       <div class="callout-box amber">
         <strong>왜 홈택스에서 쿠팡 결제건이 기본 '선택불공제'로 잡힐까요?</strong><br />
-        쿠팡(전자상거래 업종)에서 사업용신용카드로 비품·소모품을 구매하면, 국세청 홈택스는 개인 소비 혼입 가능성 때문에 일괄 <strong>[선택불공제]</strong>로 분류합니다. 실제 사업용 매입세액 공제를 받으려면(부가가치세 기본통칙 46-88-1 기준) 세금신고 시 <strong>[공제]로 직접 전환</strong>하고, 세무조사 대비용 <strong>품목·금액 증빙을 5년간 보관</strong>해야 합니다.
+        쿠팡(전자상거래 업종)에서 사업용신용카드로 비품·소모품을 구매하면, 국세청 홈택스는 가사·개인 소비 혼입 가능성 때문에 기본값을 <strong>[선택불공제]</strong>로 분류하는 경우가 많습니다. 사업 관련 매입세액 공제 대상에 해당하는지는(부가가치세 기본통칙 46-88-1 등 현행 기준 참고) 품목·과세유형별로 다르므로, 담당 <strong>세무사</strong>와 적격 여부를 확인한 뒤 신고 시 공제 구분 반영 및 품목·전표 증빙 보관(통상 법정 보관기간 5년 등 세무사 안내 기준)을 진행하는 것이 안전합니다.
       </div>
 
       <h2>1. 세무사 기장 전 꼭 걸러야 하는 쿠팡 대사 오류 2가지</h2>
@@ -64,7 +67,7 @@
       <ol>
         <li>PC 마이쿠팡(<code>mc.coupang.com</code>) 주문목록에서 <strong>[쿠팡 구매내역·증빙 엑셀 정리기]</strong>를 실행해 4시트 엑셀(<code>.xls</code>)을 저장합니다.</li>
         <li><strong>[업무용 / 개인용]</strong> 버튼으로 개인 구매건을 제외한 뒤, <code>[주문요약]</code> 시트의 <strong>실카드결제액</strong> 합계가 법인·사업자카드 청구서와 일치하는지 확인합니다.</li>
-        <li>홈택스 <code>조회/발급 → 현금영수증·신용카드 → 사업용신용카드 매입세액 공제 확인</code>에서 쿠팡 업무용 건을 <strong>[공제]</strong>로 변경하고, 다운로드한 4시트 엑셀(매출전표 링크 포함)을 세무사 또는 사내 폴더에 5년 보관합니다.</li>
+        <li>홈택스 <code>조회/발급 → 현금영수증·신용카드 → 사업용신용카드 매입세액 공제 확인</code> 메뉴 반영 전, 다운로드한 4시트 엑셀(품목·매출전표 링크 포함)을 담당 <strong>세무사</strong>에게 전달하여 업무용 공제 적격 여부와 증빙 보관 기간(통상 5년 등)을 최종 확인받습니다.</li>
       </ol>
 
       <div class="cta-row" style="margin-top:20px;">
@@ -75,6 +78,15 @@
       </div>
     </article>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">제품 홈</a> · <a href="./coupang-excel-download-guide.html" style="color: #93c5fd;">엑셀 다운로드 가이드</a> · <a href="./coupang-split-delivery-vat-checker.html" style="color: #93c5fd;">분리배송 진단기</a> · <a href="./privacy.html" style="color: #93c5fd;">개인정보처리방침</a> · <a href="./terms.html" style="color: #93c5fd;">이용약관</a> · 문의: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;"><strong>비공식 독립 제3자 도구 및 세무 면책 고지:</strong> 본 웹사이트와 확장 프로그램은 쿠팡(주)(Coupang Corp.), 국세청(홈택스/HomeTax) 및 회계 소프트웨어사와 제휴·후원·승인 관계가 없는 독립 정산 보조 도구입니다. 모든 계산 결과와 가이드는 산술 참고용이며 세무·회계·법률 자문을 대체하지 않습니다. 최종 신고 및 매입세액 공제 여부는 반드시 담당 세무사와 확인하시기 바랍니다. © 2026 MetaMirror Tools.</p>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
