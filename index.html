@@ -222,10 +222,10 @@
           <strong>Creem 결제창 국가 전환 안내 (기본값 United States → South Korea 선택):</strong>
           결제창(Creem)은 영문 USD 결제로 열리며 한국 국내·해외겸용 신용/체크카드를 지원합니다. 결제 화면에서 <strong>Country</strong> 기본값이 <strong>United States</strong>로 열리므로, 한국 구매자·사업자분들은 먼저 <strong>Country</strong> 드롭다운을 <strong>South Korea</strong>로 변경해 주세요. 변경 시 미국 <code>State</code> 입력란이 한국 결제 양식으로 전환되며 한국 부가가치세 10%가 자동 계산됩니다(<code>$9.99</code> + <code>$1.00</code> VAT = <code>$10.99 USD</code>). 사업자 증빙이 필요한 경우 <strong>I'm purchasing as a business</strong>를 체크하여 상호명과 사업자등록번호를 영수증에 기재할 수 있습니다.
         </div>
-        <p style="font-size: 13.5px; color: var(--slate-600); margin: 0; line-height: 1.6;">
-          <strong>구매자 매입증빙 전용 범위 안내 (Buyer Expense Only · No Coupang Wing):</strong>
-          무료 플랜(월 고유 주문 20건 무료)과 <code>$9.99</code> 평생 소장 Pro(최대 3대 기기 · 14일 무조건 환불 보장)는 모두 <strong>마이쿠팡(<code>mc.coupang.com</code> / <code>www.coupang.com</code>) 구매·경비 매입증빙 정리 전용</strong>입니다. 셀러 본인이 쿠팡에서 사업용 비품·부자재를 구매한 매입 영수증 정리에는 활용할 수 있으나, <code>wing.coupang.com</code> 쿠팡 윙(Wing) 판매자 매출 정산, 70%/30% 정산금 중복 제거, 로켓그로스 역발행 세금계산서 파싱 및 세무 신고 대행 기능은 제공하지 않습니다.
-        </p>
+        <div class="callout-box amber" style="margin-top: 12px; margin-bottom: 0; font-size: 13.5px; line-height: 1.6;">
+          <strong>구매자 전용 지원 범위 안내 (Buyer-Only Scope Boundary):</strong>
+          무료 플랜(월 고유 주문 20건 무료)과 <code>$9.99</code> 평생 소장 Pro(최대 3대 기기 · 14일 무조건 환불 보장)는 모두 <strong>마이쿠팡(mc.coupang.com) 구매자 일반 주문 전용 (로켓그로스 Rocket Growth 판매자 정산 / 쿠팡 윙 Wing 미지원)</strong>입니다. 셀러 본인이 쿠팡에서 사업용 비품·부자재를 구매한 매입 영수증 정리에는 활용할 수 있으나, <code>wing.coupang.com</code> 쿠팡 윙(Wing) 판매자 매출 정산, 로켓그로스(Rocket Growth) 판매자단 정산·역발행 세금계산서 파싱, 70%/30% 정산금 중복 제거 및 세무 신고 대행 기능은 제공하지 않습니다.
+        </div>
       </div>
     </section>
 
@@ -235,12 +235,17 @@
           <div class="card">
             <span class="card-tag">System Requirements · 시스템 요구사항</span>
             <h3>지원 환경 및 호환 오피스 프로그램</h3>
-            <ul class="feature-list" style="margin-bottom: 0;">
-              <li><span class="check-dot">✓</span><span><strong>지원 브라우저 (Browser)</strong>: 데스크톱 Google Chrome v114 이상 (Manifest V3 지원 Chromium 기반 Edge, Brave, Arc 호환)</span></li>
-              <li><span class="check-dot">✓</span><span><strong>운영체제 (OS)</strong>: Windows 10 / 11, macOS 12 Monterey 이상, Linux</span></li>
-              <li><span class="check-dot">✓</span><span><strong>대상 페이지 (Target Web Page)</strong>: PC 웹 마이쿠팡 주문목록 (<code>mc.coupang.com</code> / <code>www.coupang.com</code> 로그인 상태)</span></li>
+            <ul class="feature-list" style="margin-bottom: 16px;">
+              <li><span class="check-dot">✓</span><span><strong>지원 브라우저 (Browser)</strong>: <strong>PC Google Chrome 전용 (Naver Whale 브라우저는 지원하지 않으며 흰 화면/확장 충돌이 발생할 수 있으니 PC Chrome으로 전환해 주세요)</strong> — 데스크톱 Chrome v114 이상</span></li>
+              <li><span class="check-dot">✓</span><span><strong>운영체제 (OS)</strong>: Windows 10 / 11, macOS 12 Monterey 이상, Linux (모바일 브라우저 미지원)</span></li>
+              <li><span class="check-dot">✓</span><span><strong>대상 페이지 · 지원 범위 (Target &amp; Scope)</strong>: <strong>마이쿠팡(mc.coupang.com) 구매자 일반 주문 전용 (로켓그로스 Rocket Growth 판매자 정산 / 쿠팡 윙 Wing 미지원)</strong> — PC 웹 로그인 상태</span></li>
               <li><span class="check-dot">✓</span><span><strong>스프레드시트 호환성</strong>: Microsoft Excel (Windows/Mac), 한컴오피스 한셀(Hcell), LibreOffice Calc, Google Sheets</span></li>
             </ul>
+            <div class="callout-box amber" style="margin-top: 0; margin-bottom: 0; font-size: 13.5px; line-height: 1.6;">
+              <strong>설치 전 필수 확인 (브라우저 호환성 &amp; 지원 범위 안내):</strong><br />
+              • <strong>브라우저:</strong> PC Google Chrome 전용 (Naver Whale 브라우저는 지원하지 않으며 흰 화면/확장 충돌이 발생할 수 있으니 PC Chrome으로 전환해 주세요).<br />
+              • <strong>지원 범위:</strong> 마이쿠팡(mc.coupang.com) 구매자 일반 주문 전용 (로켓그로스 Rocket Growth 판매자 정산 / 쿠팡 윙 Wing 미지원).
+            </div>
           </div>
 
           <div class="card">
