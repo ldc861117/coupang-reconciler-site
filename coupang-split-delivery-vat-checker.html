@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"쿠팡 분리배송 중복결제 & 부가세 산술 미리보기 진단기","url":"https://coupang.metamirror.club/coupang-split-delivery-vat-checker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 중복결제는 장부 정리 시 어떻게 처리하나요?","acceptedAnswer":{"@type":"Answer","text":"동일 주문번호가 여러 로켓배송 박스로 나뉘어 표시되더라도 결제금액은 고유 주문번호 기준으로 1회만 집계해야 이중 합산을 막을 수 있습니다. 최종 신고 반영 여부는 담당 세무사와 확인하세요."}},{"@type":"Question","name":"쿠팡 현금영수증이 소득공제용으로 발급된 경우 부가세 신고 전 무엇을 확인해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로 사업자 지출증빙용 전환 여부와 품목의 사업 관련성을 점검해야 하며, 용도변경 기한 및 실제 매입세액 공제 가능 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"입력한 주문번호나 결제금액이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 중복 제거 계산과 CSV 파일 생성은 100% 사용자의 브라우저 로컬 메모리에서만 실행됩니다."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 주문이 여러 박스로 나뉠 때 중복결제는 어떻게 처리하나요?","acceptedAnswer":{"@type":"Answer","text":"로켓배송 다박스 주문은 마이쿠팡에서 배송 그룹 (shipmentBoxId) 단위로 나뉘어 표시되면서 주문총결제액이 반복 노출될 수 있습니다. 분리배송 중복 제거를 적용해 고유 주문번호 기준 중복 합산 방지를 해야 매입세액 과다신고를 피할 수 있으며, 최종 신고 반영 여부는 담당 세무사와 확인하세요."}},{"@type":"Question","name":"12월 31일 1.3% 공제 일몰 후 1월 25일 확정신고 대비로 무엇을 우선 점검해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"12월 31일 1.3% 공제 일몰 후 1월 25일 확정신고 대비 단계에서는 분리배송 중복 제거로 실제 카드청구액과 대사하고, 홈택스 선택불공제 품목 확인 및 현금영수증 소득공제용의 사업자 지출증빙용 용도변경 여부를 마감 전 담당 세무사와 함께 점검하는 것이 안전합니다."}},{"@type":"Question","name":"면세 품목(농축수산물·도서 등)은 왜 부가세가 0원으로 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"면세 재화는 매입 시 부가세를 부담하지 않으므로 부가세 매입세액 공제(1/11) 대상에서는 제외되며, 종합소득세·법인세 필요경비 반영 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"입력한 주문번호나 결제금액이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 배송 그룹 (shipmentBoxId) 분리배송 중복 제거 계산과 CSV 파일 생성은 100% 사용자의 브라우저 로컬 메모리에서만 실행됩니다."}}]}</script>
   <style>
     .kpi-grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:18px 0; }
     .kpi-box { border:1px solid var(--slate-200); border-radius:12px; padding:16px; background:var(--slate-50); }
@@ -172,9 +172,10 @@
 
       <h2>자주 묻는 질문 (1월 부가세 확정신고 &amp; 분리배송)</h2>
       <ul>
-        <li><strong>분리배송 주문이 2~3박스로 나뉘면 왜 중복 합산되나요?</strong> 마이쿠팡 화면이나 수기 복붙 시 배송 박스마다 주문총결제액이 반복 표시되기 때문입니다. 반드시 고유 주문번호당 1회만 집계해야 매입세액 과다신고를 피할 수 있습니다.</li>
-        <li><strong>현금영수증(소득공제-미전환) 건은 어떻게 구제하나요?</strong> 홈택스 <code>조회/발급 → 현금영수증 수정 → 사업자용(지출증빙) 용도변경</code>에서 1월 25일 제2기 확정신고 마감 전까지 사업자등록번호 기준으로 전환하면 매입세액공제가 가능합니다.</li>
-        <li><strong>면세 품목(농축수산물·도서 등)은 왜 부가세가 0원인가요?</strong> 면세 재화는 매입 시 부가세를 부담하지 않으므로 부가세 환급 대상(1/11)에서는 제외되며, 종합소득세·법인세 필요경비로만 반영됩니다.</li>
+        <li><strong>분리배송 주문이 2~3박스로 나뉘면 왜 중복 합산되나요?</strong> 로켓배송 다박스 주문은 마이쿠팡 화면이나 수기 복붙 시 <strong>배송 그룹 (shipmentBoxId)</strong> 단위로 나뉘어 표시되면서 주문총결제액이 박스마다 반복 노출되기 때문입니다. 반드시 <strong>분리배송 중복 제거</strong>로 고유 <strong>주문번호 기준 중복 합산 방지</strong>(주문번호당 1회만 집계)를 적용해야 매입세액 과다신고를 피할 수 있습니다.</li>
+        <li><strong>12월 31일 1.3% 공제 일몰 후 1월 25일 확정신고 대비로 무엇을 우선 점검해야 하나요?</strong> <strong>12월 31일 1.3% 공제 일몰 후 1월 25일 확정신고 대비</strong> 단계에서는 <strong>분리배송 중복 제거</strong>를 통해 실제 카드청구액과 대사하고, 홈택스 <code>조회/발급 → 현금영수증 수정 → 사업자용(지출증빙) 용도변경</code> 메뉴에서 소득공제 미전환 건과 선택불공제 품목의 공제 적격 여부를 마감 전 담당 세무사와 확인하는 것이 안전합니다.</li>
+        <li><strong>면세 품목(농축수산물·도서 등)은 왜 부가세가 0원인가요?</strong> 면세 재화는 매입 시 부가세를 부담하지 않으므로 부가세 환급 대상(1/11)에서는 제외되며, 종합소득세·법인세 필요경비 반영 여부는 담당 세무사와 확인하시기 바랍니다.</li>
+        <li><strong>입력한 주문번호나 결제금액이 외부 서버로 전송되나요?</strong> 아니요. 모든 <strong>배송 그룹 (shipmentBoxId)</strong> <strong>분리배송 중복 제거</strong> 계산과 CSV 파일 생성은 100% 사용자의 브라우저 로컬 메모리에서만 실행됩니다.</li>
       </ul>
     </article>
   </main>
