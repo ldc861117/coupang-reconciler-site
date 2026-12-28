@@ -11,7 +11,7 @@
   <meta property="og:description" content="쿠팡 분리배송 중복결제 제거, 쿠팡캐시 차감 실카드결제액 계산, 홈택스 1월 부가세 증빙 엑셀 원클릭 정리." />
   <meta property="og:url" content="https://coupang.metamirror.club/" />
   <link rel="stylesheet" href="./styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"쿠팡 구매내역·증빙 엑셀 정리기 (Coupang Expense Reconciler)","operatingSystem":"Chrome, Windows, macOS","applicationCategory":"BusinessApplication","url":"https://coupang.metamirror.club/","installUrl":"https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"쿠팡 구매내역·증빙 엑셀 정리기 (Coupang Expense Reconciler)","operatingSystem":"Chrome, Windows, macOS","applicationCategory":"BusinessApplication","url":"https://coupang.metamirror.club/","installUrl":"https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb","offers":[{"@type":"Offer","name":"Free Tier (월 고유 주문 20건 무료)","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb"},{"@type":"Offer","name":"Lifetime Pro (무제한 1회 결제 · 최대 3대 기기)","price":"9.99","priceCurrency":"USD","url":"https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 주문이 2~3번 중복 합산되는데 해결되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 동일 주문번호(orderId) 기준으로 주문요약 시트에서는 결제금액과 실카드결제액을 1회만 집계하고 품목상세 시트에 모든 상품을 보존합니다."}},{"@type":"Question","name":"개인정보나 주문내역이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 파싱과 엑셀/CSV 생성은 100% 사용자 브라우저 내부에서만 처리되며 수령인 주소, 연락처, 공동현관 비밀번호는 읽지 않습니다."}}]}</script>
 </head>
 <body>
@@ -214,9 +214,18 @@
               </ul>
             </div>
             <a href="https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557" class="btn btn-emerald" target="_blank" rel="noopener">평생 Pro 라이선스 즉시 구매 ($9.99) · Buy Now</a>
-            <p style="font-size:12.5px;color:var(--slate-500);margin:10px 0 0;line-height:1.5;">※ 결제창(Creem)은 영문 USD 결제로 열리며 한국 신용/체크카드를 지원합니다. 국가에서 <strong>South Korea</strong> 선택 시 부가세 10%가 자동 합산되며, 사업자(B2B) 체크 시 사업자 정보 입력이 가능합니다.</p>
+            <p style="font-size:12.5px;color:var(--slate-500);margin:10px 0 0;line-height:1.5;">※ 결제창(Creem)은 영문 USD 결제로 열리며 한국 신용/체크카드를 지원합니다. 기본 국가(Country)가 <strong>United States</strong>로 열리므로 먼저 <strong>South Korea</strong>로 변경해 주세요(부가세 10% 자동 합산, 사업자 B2B 체크 시 사업자 정보 입력 가능).</p>
           </div>
         </div>
+
+        <div class="callout-box blue" style="margin-top: 22px; margin-bottom: 12px; font-size: 14px;">
+          <strong>Creem 결제창 국가 전환 안내 (기본값 United States → South Korea 선택):</strong>
+          결제창(Creem)은 영문 USD 결제로 열리며 한국 국내·해외겸용 신용/체크카드를 지원합니다. 결제 화면에서 <strong>Country</strong> 기본값이 <strong>United States</strong>로 열리므로, 한국 구매자·사업자분들은 먼저 <strong>Country</strong> 드롭다운을 <strong>South Korea</strong>로 변경해 주세요. 변경 시 미국 <code>State</code> 입력란이 한국 결제 양식으로 전환되며 한국 부가가치세 10%가 자동 계산됩니다(<code>$9.99</code> + <code>$1.00</code> VAT = <code>$10.99 USD</code>). 사업자 증빙이 필요한 경우 <strong>I'm purchasing as a business</strong>를 체크하여 상호명과 사업자등록번호를 영수증에 기재할 수 있습니다.
+        </div>
+        <p style="font-size: 13.5px; color: var(--slate-600); margin: 0; line-height: 1.6;">
+          <strong>구매자 매입증빙 전용 범위 안내 (Buyer Expense Only · No Coupang Wing):</strong>
+          무료 플랜(월 고유 주문 20건 무료)과 <code>$9.99</code> 평생 소장 Pro(최대 3대 기기 · 14일 무조건 환불 보장)는 모두 <strong>마이쿠팡(<code>mc.coupang.com</code> / <code>www.coupang.com</code>) 구매·경비 매입증빙 정리 전용</strong>입니다. 셀러 본인이 쿠팡에서 사업용 비품·부자재를 구매한 매입 영수증 정리에는 활용할 수 있으나, <code>wing.coupang.com</code> 쿠팡 윙(Wing) 판매자 매출 정산, 70%/30% 정산금 중복 제거, 로켓그로스 역발행 세금계산서 파싱 및 세무 신고 대행 기능은 제공하지 않습니다.
+        </p>
       </div>
     </section>
 
