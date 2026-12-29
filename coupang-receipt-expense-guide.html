@@ -10,7 +10,7 @@
   <meta property="og:title" content="쿠팡 사업자 현금영수증·매출전표 정리 &amp; 부가세 역산 가이드" />
   <meta property="og:description" content="쿠팡캐시·로켓와우 멤버십·개인카드 결제건까지 세무사 제출용 증빙매칭 4시트 엑셀로 1분 만에 정리하는 실무 가이드." />
   <link rel="stylesheet" href="./styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"쿠팡 사업자 현금영수증·신용카드 매출전표 출력 및 부가세 공급가액 역산 가이드","datePublished":"2026-12-07","dateModified":"2026-12-28","author":{"@type":"Organization","name":"MetaMirror Tools"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"쿠팡 사업자 현금영수증·신용카드 매출전표 출력 및 부가세 공급가액 역산 가이드","datePublished":"2026-12-07","dateModified":"2026-12-29","author":{"@type":"Organization","name":"MetaMirror Tools"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡은 왜 세금계산서를 발행해 주지 않고, 거래명세서만으로는 세무사 기장이 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"신용카드 매출전표나 현금영수증이 발급되는 거래는 세금계산서 미발행 (부가가치세법 제33조) 원칙이 적용됩니다. 또한 거래명세서 (PC 웹사이트에서만 가능)는 품목 확인용 보조 서류일 뿐 법적 적격증빙이 아니므로, 세무대리인에게 신용카드 매출전표 또는 사업자 지출증빙용 현금영수증을 함께 제출해야 합니다. 최종 공제 가능 여부는 담당 세무사와 확인하세요."}},{"@type":"Question","name":"쿠팡캐시 결제액은 모두 사업자 현금영수증(지출증빙) 발급이 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계좌이체·충전 등으로 적립된 현금성 쿠팡캐시 사용분만 현금영수증 발급 대상이며, 이벤트·리워드 등으로 받은 포인트성 쿠팡캐시 (현금영수증 미발급)는 발급되지 않습니다. 또한 로켓직구 등 해외직구 현금영수증 불가 품목은 국내 부가세 매입세액 공제 대상이 아니므로 담당 세무사와 확인 후 구분 집계해야 합니다."}},{"@type":"Question","name":"현금영수증이 소득공제용이나 국세청 자진발급으로 처리된 경우 어떻게 수정하나요?","acceptedAnswer":{"@type":"Answer","text":"개인 번호로 잘못 발급된 건은 홈택스에서 소득공제용 용도변경 메뉴를 통해 사업자 지출증빙용으로 전환할 수 있으며, 미신청으로 국세청 자진발급 (010-000-1234) 처리된 건도 승인번호와 결제금액으로 홈택스 자진발급분 소비자 등록 후 사업자용으로 변경할 수 있습니다. 실제 용도변경 기한과 공제 적격 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"개인 카드로 급히 구매한 쿠팡 비품도 경비나 부가세 검토가 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"사업 관련성 소명 가능 여부는 과세 유형과 지출 성격에 따라 다르므로, 신용카드 매출전표와 거래명세서(주문 품목 내역)를 정리해 담당 세무사에게 공제·경비 반영 적격 여부를 반드시 확인받으시기 바랍니다."}}]}</script>
 </head>
 <body>
@@ -77,7 +77,48 @@
         <li><code>[확인필요]</code> 시트에 걸린 부분취소·환불 건만 확인한 뒤 세무사에게 통합 <code>.xls</code> 파일을 전달합니다.</li>
       </ol>
 
-      <h2>4. 자주 묻는 질문 (쿠팡 매출전표·현금영수증·거래명세서)</h2>
+      <h2>4. 쿠팡 결제·증빙·세무 프로그램 원천 정리 대조표</h2>
+      <div class="table-scroll" role="region" aria-label="쿠팡 결제·증빙·세무 프로그램 원천 정리 대조표" tabindex="0">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">쿠팡 결제·증빙 실무 기준</th>
+              <th scope="col" class="col-ours">본 도구 4시트 원천 정리 범위 (<code>mc.coupang.com</code> 전용)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">세금계산서 미발행 · 거래명세서 한계</th>
+              <td>카드·현금영수증 거래는 <strong>부가가치세법 제33조</strong>에 따라 세금계산서 미발행. PC 웹 전용 거래명세서는 품목 확인용 보조자료일 뿐 법적 적격증빙이 아니므로 <strong>3만원 초과 지출</strong> 시 신용카드 매출전표·지출증빙용 현금영수증 확보 유의.</td>
+              <td class="col-ours"><strong>[품목상세]</strong>에 주문 전 품목을 개별 행으로 전개하고 <strong>[증빙매칭]</strong>에 기존 매출전표·현금영수증 링크 매칭 (영수증·세금계산서 임의 생성·변조 없음).</td>
+            </tr>
+            <tr>
+              <th scope="row">법인카드 + 쿠팡캐시 혼용 · 24시간 제한</th>
+              <td>주 결제수단끼리는 복합결제 불가·<strong>쿠팡캐시만 단일 주 결제수단과 혼용 가능</strong>. <strong>현금성 쿠팡캐시</strong>만 현금영수증 대상(포인트성·해외직구 미발급). 법인명의 법인카드는 PC 웹 범용공인인증서 필요 가능. 거래명세서 일괄 출력 및 자진발급 홈택스 등록은 결제 후 <strong>24시간 이후</strong> 가능.</td>
+              <td class="col-ours"><strong>[주문요약]</strong>에서 주문총결제액·쿠팡캐시 차감액·실카드결제액 자동 분리 집계, 복합결제 차액·부분취소 건은 <strong>[확인필요]</strong>로 별도 분류.</td>
+            </tr>
+            <tr>
+              <th scope="row">지출증빙용 현금영수증 · 자진발급(010-000-1234)</th>
+              <td>현금성 쿠팡캐시 사용분은 사업자 지출증빙용 발급 대상. 미신청으로 국세청 자진발급(<code>010-000-1234</code>) 처리 시 발급 24시간 이후 홈택스 '자진발급분 소비자 등록'에 쿠팡 주문번호가 아닌 <strong>승인번호</strong>·거래일자·결제금액을 등록해 용도변경 검토.</td>
+              <td class="col-ours"><strong>[증빙매칭]</strong>에 현금영수증 조회 링크 정리 및 증빙 미확보 건 <strong>[확인필요]</strong> 표시 (홈택스 자동 등록·용도변경 기능 없음).</td>
+            </tr>
+            <tr>
+              <th scope="row">더존 WEHAGO · 세무사랑Pro 기장 전 원천 정리</th>
+              <td>더존 WEHAGO(Smart A) 또는 세무사랑Pro(<code>57.카과</code>/<code>58.카면</code>) 전표 입력 전 과세·면세 품목 내역, 실카드결제액, 전표 대조용 원천 자료 정리 필요.</td>
+              <td class="col-ours"><strong>내장 원클릭 내보내기·전용 업로드 템플릿 미지원.</strong> 4시트 <code>.xls</code>·UTF-8 CSV(<code>[주문요약]</code>/<code>[품목상세]</code>/<code>[증빙매칭]</code>/<code>[확인필요]</code>)로 과세·면세 품목, 실카드결제액, 전표 링크를 사전 정리해 세무사·회계팀 입력 원천 자료로 활용.</td>
+            </tr>
+            <tr>
+              <th scope="row">쿠팡 윙(Wing) · 로켓그로스(Rocket Growth)</th>
+              <td>판매자 매출 부가세는 통장 정산금이 아닌 Wing <strong>정산 &gt; 부가세 신고내역</strong> 기준이며, 수수료·광고비 매입세금계산서는 익월 5영업일 내 발급.</td>
+              <td class="col-ours"><strong>미지원.</strong> <code>mc.coupang.com</code> 구매자 일반 주문 전용이며 Wing·로켓그로스 판매자 정산, 70/30 정산금 중복 제거 및 판매자 세무 신고 미지원.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="comparison-note">※ 위 대조표는 실무 정리 참고용이며 세무·회계 자문이 아닙니다. 실제 3만원 초과 적격증빙 요건, 홈택스 용도변경 기한, 과세·면세(57.카과/58.카면) 분류 및 판매자 신고 기준은 담당 세무사와 확인하시기 바랍니다.</p>
+
+      <h2>5. 자주 묻는 질문 (쿠팡 매출전표·현금영수증·거래명세서)</h2>
       <ul>
         <li><strong>쿠팡은 왜 세금계산서를 발행해 주지 않고, 거래명세서만으로는 세무사 기장이 안 되나요?</strong> 신용카드 매출전표나 현금영수증이 발급되는 거래는 <strong>세금계산서 미발행 (부가가치세법 제33조)</strong> 원칙이 적용됩니다. 또한 <strong>거래명세서 (PC 웹사이트에서만 가능)</strong>는 품목 확인용 보조 서류일 뿐 법적 적격증빙이 아니므로, 세무대리인에게 신용카드 매출전표 또는 사업자 지출증빙용 현금영수증을 함께 제출해야 합니다. 최종 공제 가능 여부는 담당 세무사와 확인하세요.</li>
         <li><strong>쿠팡캐시 결제액은 모두 사업자 현금영수증(지출증빙) 발급이 되나요?</strong> 아니요. 계좌이체·충전 등으로 적립된 <strong>현금성 쿠팡캐시</strong> 사용분만 현금영수증 발급 대상이며, 이벤트·리워드 등으로 받은 <strong>포인트성 쿠팡캐시 (현금영수증 미발급)</strong>는 발급되지 않습니다. 또한 로켓직구 등 <strong>해외직구 현금영수증 불가</strong> 품목은 국내 부가세 매입세액 공제 대상이 아니므로 담당 세무사와 확인 후 구분 집계해야 합니다.</li>
