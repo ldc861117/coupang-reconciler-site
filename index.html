@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://coupang.metamirror.club/" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"쿠팡 구매내역·증빙 엑셀 정리기 (Coupang Expense Reconciler)","operatingSystem":"Chrome, Windows, macOS","applicationCategory":"BusinessApplication","url":"https://coupang.metamirror.club/","installUrl":"https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb","offers":[{"@type":"Offer","name":"Free Tier (월 고유 주문 20건 무료)","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/ogakjogenpophdfifgppijpebigeoinb"},{"@type":"Offer","name":"Lifetime Pro (무제한 1회 결제 · 최대 3대 기기)","price":"9.99","priceCurrency":"USD","url":"https://www.creem.io/payment/prod_tKQiIDyNB4t8cCWSuh557"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 주문이 2~3번 중복 합산되는데 해결되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 동일 주문번호(orderId) 기준으로 주문요약 시트에서는 결제금액과 실카드결제액을 1회만 집계하고 품목상세 시트에 모든 상품을 보존합니다."}},{"@type":"Question","name":"개인정보나 주문내역이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 파싱과 엑셀/CSV 생성은 100% 사용자 브라우저 내부에서만 처리되며 수령인 주소, 연락처, 공동현관 비밀번호는 읽지 않습니다."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 분리배송 주문이 2~3번 중복 합산되는데 해결되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 동일 주문번호(orderId) 기준으로 [주문요약] 시트에서는 주문총결제액·쿠팡캐시 차감액·실카드결제액을 1회만 집계하고, 분리배송 박스별 모든 개별 상품은 [품목상세] 시트에 누락 없이 보존합니다."}},{"@type":"Question","name":"다건 주문을 '외 N건'으로 축약하지 않고 전 품목을 개별 행으로 추출할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 다건 주문을 '외 N건'으로 축약 생략하지 않고 [품목상세] 시트에 주문 내 모든 상품명·옵션·수량·단가·품목금액·배송/취소 상태를 개별 행으로 전개합니다. 과세·면세 품목 구분이나 업무용·개인용 소명 시 주문상세를 다시 열어볼 필요가 없습니다."}},{"@type":"Question","name":"요금제는 어떻게 되나요? 매월 결제되는 월구독인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 반복 월구독(월 49,000원대) 방식이 아닙니다. 매월 고유 주문 20건까지는 무료 플랜으로 영구 무료 이용할 수 있으며, 분기·반기·연간 대량 정산이 필요할 때 평생 소장 Pro($9.99 USD 1회 결제, 최대 3대 기기, 14일 무조건 환불 보장)로 업그레이드하면 추가 월 구독료 없이 계속 사용할 수 있습니다."}},{"@type":"Question","name":"브라우저 권한 범위가 안전한가요? 개인정보나 주문내역이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"전체 웹사이트(*://*/*) 같은 고위험 권한을 요구하지 않습니다. storage, activeTab, downloads 권한과 쿠팡 도메인(mc.coupang.com, www.coupang.com) 접근으로 범위를 최소화했으며, 모든 파싱과 엑셀/CSV 생성은 100% 사용자 브라우저 내부에서만 처리됩니다. 수령인 주소, 연락처, 공동현관 비밀번호는 읽지 않으며 주문내역은 외부 서버로 전송되지 않습니다."}},{"@type":"Question","name":"쿠팡 비즈(사업자 계정)에서도 왜 세금계산서가 발행되지 않나요? 거래명세서만으로 증빙이 되나요?","acceptedAnswer":{"@type":"Answer","text":"쿠팡 비즈(사업자 계정)를 포함해 신용카드 매출전표 또는 현금영수증이 발급되는 거래는 부가가치세법 제33조에 따라 별도 세금계산서가 발행되지 않습니다. PC 웹 마이쿠팡에서만 출력 가능한 거래명세서는 품목 확인용 보조자료일 뿐 법적 적격증빙이 아니므로, 세무 기장 시 신용카드 매출전표 또는 사업자 지출증빙용 현금영수증을 함께 제출해야 합니다. 최종 공제 및 신고 적격 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"현금영수증이 국세청 자진발급(010-000-1234) 처리된 경우 홈택스에 어떻게 등록하나요?","acceptedAnswer":{"@type":"Answer","text":"결제 시 현금영수증을 신청하지 않아 국세청 자진발급(010-000-1234) 처리된 경우, 거래 익일(발급 후 24시간 이후)부터 홈택스의 '자진발급분 소비자 등록' 메뉴에서 등록한 뒤 사업자 지출증빙용 용도변경을 진행할 수 있습니다. 이때 쿠팡 주문번호가 아니라 마이쿠팡 현금영수증 화면의 '승인번호'와 거래일자·결제금액을 입력해야 하며, 실제 용도변경 기한과 공제 적격 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"로켓직구나 쿠팡캐시 결제분도 모두 현금영수증 발급과 부가세 공제가 되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계좌이체·충전으로 적립한 현금성 쿠팡캐시 사용분만 현금영수증(사업자 지출증빙용) 발급 대상이며, 이벤트·리워드 등으로 적립된 포인트성 쿠팡캐시는 현금영수증이 미발급됩니다. 또한 로켓직구 등 해외직구 거래 역시 현금영수증 미발급 대상이며 국내 부가가치세 매입세액 공제 대상이 아니므로 담당 세무사와 확인해 구분 집계하시기 바랍니다."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -33,6 +33,8 @@
         <a href="./coupang-receipt-expense-guide.html">매출전표·현금영수증</a>
         <a href="#features">주요 기능 · Features</a>
         <a href="#pricing">요금 안내 · Pricing</a>
+        <a href="#comparison">방식 비교 · Compare</a>
+        <a href="#faq">자주 묻는 질문 · FAQ</a>
         <a href="#requirements">시스템 사양 · Specs</a>
         <a href="./privacy.html">개인정보처리방침 · Privacy</a>
         <a href="./terms.html">이용약관 · Terms</a>
@@ -229,6 +231,137 @@
       </div>
     </section>
 
+    <section id="comparison" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Comparison · 방식 비교</span>
+          <h2>반복 월구독·광범위 권한 없이, 실무에 필요한 구조만 담았습니다</h2>
+          <p>쿠팡 구매내역 정리 도구를 선택할 때 실무자가 먼저 확인해야 할 요금 구조, 브라우저 권한 범위, 다건 주문 품목 전개 방식을 일반 유형과 객관적으로 비교했습니다.</p>
+        </div>
+
+        <div class="table-scroll" role="region" aria-label="쿠팡 구매내역 정리 방식 비교표" tabindex="0">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">비교 항목</th>
+                <th scope="col" class="col-ours">쿠팡 구매내역·증빙 엑셀 정리기</th>
+                <th scope="col">일반 반복 월구독형 · 범용 도구</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">요금 구조<br /><small style="font-weight:500;color:var(--slate-500);">Pricing</small></th>
+                <td class="col-ours">
+                  <strong>무료 플랜(월 고유 주문 20건 영구 무료)</strong><br />
+                  <strong>평생 소장 Pro $9.99 USD 1회 결제</strong> (최대 3대 기기 · 14일 무조건 환불 보장 · 추가 월 구독료 없음)
+                </td>
+                <td>
+                  <strong>반복 월구독형 (월 49,000원대)</strong><br />
+                  부가세·결산 시즌이 아닌 미사용 기간에도 매월 고정 구독료 누적
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">브라우저 권한 및 데이터 처리<br /><small style="font-weight:500;color:var(--slate-500);">Permissions &amp; Privacy</small></th>
+                <td class="col-ours">
+                  <strong>최소 권한 (쿠팡 도메인 한정)</strong><br />
+                  <code>storage</code>, <code>activeTab</code>, <code>downloads</code> 및 쿠팡 도메인(<code>mc.coupang.com</code>, <code>www.coupang.com</code>)만 접근 · 100% 브라우저 로컬 처리 (주문내역 외부 서버 전송 없음, 주소·연락처·공동현관 비밀번호 미수집)
+                </td>
+                <td>
+                  <strong>전체 웹사이트(<code>*://*/*</code>) 접근 등 고위험 권한</strong><br />
+                  쿠팡 외 일반 웹사이트까지 광범위한 읽기 권한을 요구하거나 외부 서버 업로드·클라우드 동기화 방식 사용
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">다건 주문·분리배송 품목 전개<br /><small style="font-weight:500;color:var(--slate-500);">Line-Item Detail</small></th>
+                <td class="col-ours">
+                  <strong>전 품목 [품목상세] 시트 개별 전개</strong><br />
+                  <code>[주문요약]</code>에서 고유 주문번호 기준 1회 집계(분리배송 중복 제거) + <code>[품목상세]</code> 시트에 모든 상품명·옵션·수량·단가·금액을 개별 행으로 보존
+                </td>
+                <td>
+                  <strong>'외 N건' 축약 생략</strong><br />
+                  대표 상품 1건만 표기되고 나머지 품목이 생략되어 과세·면세 구분이나 업무용·개인용 소명 시 주문상세 재확인 필요
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">쿠팡캐시 차감 &amp; 증빙 매칭<br /><small style="font-weight:500;color:var(--slate-500);">Reconciliation</small></th>
+                <td class="col-ours">
+                  <strong>4시트 세무 실무 구성</strong><br />
+                  <code>주문총결제액 - 쿠팡캐시 = 실카드결제액</code> 자동 계산, <code>[증빙매칭]</code> 전표·현금영수증 링크 정리 및 <code>[확인필요]</code> 반품·취소 예외 분리
+                </td>
+                <td>
+                  주문 총액 단순 나열 또는 수작업 복사·붙여넣기로 법인카드 청구서 차액 및 부분취소 별도 대조 필요
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="comparison-note">
+          ※ 위 비교는 특정 타사 서비스를 지칭하지 않으며, 일반적인 반복 월구독형·범용 확장 프로그램 유형과 본 도구의 실제 공개 사양(PC Google Chrome 전용, 마이쿠팡 구매자 일반 주문 대상)을 기준으로 작성되었습니다. 선택적 Pro 라이선스 키 인증 시에만 라이선스 검증 서버와 통신하며 쿠팡 주문내역은 포함되지 않습니다. 자세한 권한 범위는 <a href="./privacy.html">개인정보처리방침</a>에서 확인하실 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Frequently Asked Questions · 자주 묻는 질문</span>
+          <h2>요금·권한·품목 전개 및 쿠팡 사업자 세무 증빙 실무 FAQ</h2>
+          <p>도구 기능·보안 범위부터 쿠팡 비즈(사업자 계정) 세금계산서 미발행, 국세청 자진발급(010-000-1234) 홈택스 등록, 로켓직구·쿠팡캐시 구분까지 자주 묻는 핵심 질문을 정리했습니다.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Q. 쿠팡 분리배송 주문이 2~3번 중복 합산되는데 해결되나요?</summary>
+            <div class="faq-answer">
+              <p>네. 동일 주문번호(<code>orderId</code>) 기준으로 <strong>[주문요약]</strong> 시트에서는 주문총결제액·쿠팡캐시 차감액·실카드결제액을 1회만 집계하고, 분리배송 박스별 모든 개별 상품은 <strong>[품목상세]</strong> 시트에 누락 없이 보존합니다.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Q. 다건 주문을 '외 N건'으로 축약하지 않고 전 품목을 개별 행으로 추출할 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>네. 다건 주문을 <strong>'외 N건'</strong>으로 축약 생략하지 않고 <strong>[품목상세]</strong> 시트에 주문 내 모든 상품명·옵션·수량·단가·품목금액·배송/취소 상태를 개별 행으로 전개합니다. 과세·면세 품목 구분이나 업무용·개인용 소명 시 주문상세를 다시 열어볼 필요가 없습니다.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Q. 요금제는 어떻게 되나요? 매월 결제되는 월구독인가요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 반복 월구독(월 49,000원대) 방식이 아닙니다. 매월 고유 주문 <strong>20건까지는 무료 플랜으로 영구 무료</strong> 이용할 수 있으며, 분기·반기·연간 대량 정산이 필요할 때 <strong>평생 소장 Pro($9.99 USD 1회 결제 · 최대 3대 기기 · 14일 무조건 환불 보장)</strong>로 업그레이드하면 추가 월 구독료 없이 계속 사용할 수 있습니다.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Q. 브라우저 권한 범위가 안전한가요? 개인정보나 주문내역이 외부 서버로 전송되나요?</summary>
+            <div class="faq-answer">
+              <p>전체 웹사이트(<code>*://*/*</code>) 같은 고위험 권한을 요구하지 않습니다. <code>storage</code>, <code>activeTab</code>, <code>downloads</code> 권한과 쿠팡 도메인(<code>mc.coupang.com</code>, <code>www.coupang.com</code>) 접근으로 범위를 최소화했으며, 모든 파싱과 엑셀/CSV 생성은 100% 사용자 브라우저 내부에서만 처리됩니다. 수령인 주소, 연락처, 공동현관 비밀번호는 읽지 않으며 주문내역은 외부 서버로 전송되지 않습니다. (<a href="./privacy.html">개인정보처리방침 상세 보기</a>)</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Q. 쿠팡 비즈(사업자 계정)에서도 왜 세금계산서가 발행되지 않나요? 거래명세서만으로 증빙이 되나요?</summary>
+            <div class="faq-answer">
+              <p>쿠팡 비즈(사업자 계정)를 포함해 신용카드 매출전표 또는 현금영수증이 발급되는 거래는 <strong>부가가치세법 제33조</strong>에 따라 별도 세금계산서가 발행되지 않습니다. PC 웹 마이쿠팡에서만 출력 가능한 <strong>거래명세서</strong>는 품목 확인용 보조자료일 뿐 법적 적격증빙이 아니므로, 세무 기장 시 신용카드 매출전표 또는 사업자 지출증빙용 현금영수증을 함께 제출해야 합니다. 최종 공제 및 신고 적격 여부는 담당 세무사와 확인하시기 바랍니다. (<a href="./coupang-receipt-expense-guide.html">매출전표·현금영수증 가이드 보기</a>)</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Q. 현금영수증이 국세청 자진발급(010-000-1234) 처리된 경우 홈택스에 어떻게 등록하나요?</summary>
+            <div class="faq-answer">
+              <p>결제 시 현금영수증을 신청하지 않아 <strong>국세청 자진발급(010-000-1234)</strong> 처리된 경우, <strong>거래 익일(발급 후 24시간 이후)</strong>부터 홈택스의 '자진발급분 소비자 등록' 메뉴에서 등록한 뒤 사업자 지출증빙용 용도변경을 진행할 수 있습니다. 이때 <strong>쿠팡 주문번호가 아니라</strong> 마이쿠팡 현금영수증 화면에 표시된 <strong>'승인번호'</strong>와 거래일자·결제금액을 입력해야 하며, 실제 용도변경 기한과 공제 적격 여부는 담당 세무사와 확인하시기 바랍니다.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Q. 로켓직구나 쿠팡캐시 결제분도 모두 현금영수증 발급과 부가세 공제가 되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 계좌이체·충전으로 적립한 <strong>현금성 쿠팡캐시</strong> 사용분만 현금영수증(사업자 지출증빙용) 발급 대상이며, 이벤트·리워드 등으로 적립된 <strong>포인트성 쿠팡캐시</strong>는 현금영수증이 미발급됩니다. 또한 <strong>로켓직구</strong> 등 해외직구 거래 역시 현금영수증 미발급 대상이며 국내 부가가치세 매입세액 공제 대상이 아니므로 담당 세무사와 확인해 구분 집계하시기 바랍니다. (<a href="./coupang-cash-receipt-vat-deduction-guide.html">쿠팡캐시 현금영수증 가이드 보기</a>)</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="requirements" class="section section-alt">
       <div class="container">
         <div class="grid-2">
@@ -283,6 +416,8 @@
           <ul class="footer-links">
             <li><a href="./index.html#features">주요 기능 (Features)</a></li>
             <li><a href="./index.html#pricing">요금 안내 (Pricing: Free &amp; $9.99 Pro)</a></li>
+            <li><a href="./index.html#comparison">방식 비교 (Comparison)</a></li>
+            <li><a href="./index.html#faq">자주 묻는 질문 (FAQ)</a></li>
             <li><a href="./coupang-excel-download-guide.html">구매내역 엑셀 다운로드 가이드</a></li>
             <li><a href="./coupang-split-delivery-vat-checker.html">분리배송·1월 부가세 자가진단기</a></li>
             <li><a href="./hometax-vat-guide.html">홈택스 선택불공제 가이드</a></li>
