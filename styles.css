@@ -310,13 +310,13 @@ a:hover {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
   gap: 22px;
 }
 
 .grid-4 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -326,6 +326,7 @@ a:hover {
   border-radius: var(--radius-lg);
   padding: 26px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
 }
 
 .section-alt .card {
@@ -375,7 +376,7 @@ a:hover {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 26px;
   align-items: stretch;
 }
@@ -389,6 +390,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .price-card.featured {
@@ -552,6 +554,135 @@ a:hover {
   line-height: 1.6;
 }
 
+code {
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  max-width: 100%;
+  text-align: center;
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--slate-200);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.comparison-table thead th {
+  background: var(--slate-100);
+  color: var(--slate-900);
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.comparison-table th.col-ours,
+.comparison-table td.col-ours {
+  background: var(--blue-50);
+}
+
+.comparison-table thead th.col-ours {
+  background: #dbeafe;
+  color: var(--navy-900);
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table tbody th {
+  width: 22%;
+  font-weight: 700;
+  color: var(--slate-900);
+  background: var(--slate-50);
+}
+
+.comparison-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--slate-500);
+  line-height: 1.6;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--slate-900);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue-600);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 22px 20px;
+  font-size: 14.5px;
+  color: var(--slate-600);
+  line-height: 1.7;
+  border-top: 1px solid var(--slate-100);
+  padding-top: 14px;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
 @media (max-width: 768px) {
   .site-header {
     position: static;
@@ -561,5 +692,25 @@ a:hover {
   }
   .legal-body {
     padding: 24px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .card {
+    padding: 20px;
+  }
+  .price-card {
+    padding: 24px 20px;
+  }
+  .faq-item summary {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+  .faq-answer {
+    padding: 12px 18px 18px;
+    font-size: 14px;
   }
 }
