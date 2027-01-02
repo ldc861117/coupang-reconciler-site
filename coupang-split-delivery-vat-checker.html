@@ -15,13 +15,13 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 로켓배송 분리배송 주문이 여러 박스로 나뉠 때 중복결제는 어떻게 처리하나요?","acceptedAnswer":{"@type":"Answer","text":"로켓배송 다박스 주문은 마이쿠팡 주문내역에서 배송 박스별로 나뉘어 표시되면서 주문총결제액이 반복 합산되기 쉽습니다. 동일 주문번호 기준으로 결제액을 1회만 집계해야 매입세액 과다신고를 막을 수 있으며, 최종 신고 반영 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"1월 25일 제2기 부가세 확정신고 마감 전 쿠팡 구매내역에서 무엇을 먼저 점검해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"로켓배송 분리배송 중복합산 제거, 쿠팡캐시 차감 후 실제 법인·사업자카드 청구액 일치 여부, 홈택스 사업용 신용카드 선택불공제 품목 확인, 현금영수증 소득공제용의 사업자 지출증빙용 전환 여부를 마감 전 담당 세무사와 함께 점검하는 것이 안전합니다."}},{"@type":"Question","name":"면세 품목(농축수산물·도서 등)은 왜 부가세가 0원으로 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"면세 재화는 매입 시 부가세를 부담하지 않으므로 부가세 매입세액 공제(1/11) 대상에서 제외됩니다. 종합소득세·법인세 필요경비 반영 여부는 담당 세무사와 확인하시기 바랍니다."}},{"@type":"Question","name":"입력한 주문번호나 카드 승인내역이 외부 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 분리배송 중복 제거 계산과 UTF-8 CSV 파일 생성은 100% 사용자 브라우저 내부에서만 실행되며 외부 서버로 전송되지 않습니다."}}]}</script>
   <style>
     .kpi-grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:14px; margin:18px 0 14px; }
-    .kpi-box { border:1px solid var(--slate-200); border-radius:12px; padding:16px; background:var(--slate-50); min-width:0; }
+    .kpi-box { border:1px solid var(--slate-200); border-radius:12px; padding:16px; background:var(--white); min-width:0; }
     .kpi-box.emerald { background:var(--emerald-50); border-color:#a7f3d0; }
     .kpi-box.amber { background:var(--amber-50); border-color:#fde68a; }
     .kpi-label { font-size:12.5px; font-weight:700; color:var(--slate-600); margin-bottom:4px; }
     .kpi-val { font-size:24px; font-weight:800; color:var(--slate-900); line-height:1.25; }
     .kpi-sub { font-size:12.5px; color:var(--slate-600); margin-top:4px; }
-    .tool-table-wrap { overflow-x:auto; max-width:100%; border:1px solid var(--slate-200); border-radius:10px; margin:14px 0; }
+    .tool-table-wrap { overflow-x:auto; max-width:100%; border:1px solid var(--slate-200); border-radius:10px; margin:14px 0; background:var(--white); }
     .tool-table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:740px; }
     .tool-table th, .tool-table td { padding:9px 10px; border-bottom:1px solid var(--slate-200); text-align:left; vertical-align:middle; }
     .tool-table th { background:var(--slate-100); font-weight:700; color:var(--slate-700); }
@@ -31,7 +31,7 @@
     .badge-warn { background:var(--amber-50); color:#b45309; border:1px solid #fde68a; }
     .badge-dup { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
     .badge-muted { background:var(--slate-100); color:var(--slate-600); border:1px solid var(--slate-200); }
-    .btn-sm { padding:7px 13px; font-size:13px; border-radius:8px; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:var(--slate-800); }
+    .btn-sm { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; font-size:13px; border-radius:8px; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:var(--slate-800); }
     .btn-sm:hover { background:var(--slate-100); }
     .btn-del { padding:4px 9px; font-size:12px; border-radius:6px; border:1px solid #fecaca; background:#fff5f5; color:#b91c1c; cursor:pointer; font-weight:700; }
   </style>
@@ -65,11 +65,7 @@
   </section>
 
   <main class="container">
-    <article class="legal-body">
-      <div class="checker-notice">
-        <strong>100% 브라우저 로컬 진단 · 비공식 독립 도구 면책 고지:</strong> 입력한 주문번호와 카드 승인내역은 외부 서버로 전송되지 않습니다. 본 진단기는 쿠팡(주)·국세청(홈택스)과 무관한 독립 제3자 보조 도구이며, 화면의 부가세 수치는 단순 산술 미리보기(<code>÷ 11</code>)로 확정 환급액이나 세무 자문이 아닙니다. 실제 공제 적격 여부는 담당 <strong>세무사</strong>와 확인하세요. 마이쿠팡(<code>mc.coupang.com</code>) 구매자 일반 주문 전용입니다(로켓그로스·쿠팡 윙 판매자 정산 미지원).
-      </div>
-
+    <article class="legal-body checker-body">
       <div class="sample-spotlight">
         <div class="sample-spotlight-copy">
           <strong>원클릭 탈민감 샘플 체험 — CSV 없이 10초 만에 바로 확인</strong>
@@ -78,10 +74,14 @@
         <button id="loadSampleBtn" type="button" class="btn btn-emerald">원클릭 탈민감 샘플 체험 (5건)</button>
       </div>
 
+      <div class="checker-notice">
+        <strong>100% 브라우저 로컬 진단 · 비공식 독립 도구 면책 고지:</strong> 입력한 주문번호와 카드 승인내역은 외부 서버로 전송되지 않습니다. 본 진단기는 쿠팡(주)·국세청(홈택스)과 무관한 독립 제3자 보조 도구이며, 화면의 부가세 수치는 단순 산술 미리보기(<code>÷ 11</code>)로 확정 환급액이나 세무 자문이 아닙니다. 실제 공제 적격 여부는 담당 <strong>세무사</strong>와 확인하세요. 마이쿠팡(<code>mc.coupang.com</code>) 구매자 일반 주문 전용입니다(로켓그로스·쿠팡 윙 판매자 정산 미지원).
+      </div>
+
       <div class="tool-toolbar">
-        <button id="uploadCardCsvBtn" type="button" class="btn-sm btn-sm-primary">📂 카드사 승인내역 CSV 업로드 (쿠팡 자동 필터)</button>
+        <button id="uploadCardCsvBtn" type="button" class="btn-sm btn-sm-primary"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>카드사 승인내역 CSV 업로드 (쿠팡 자동 필터)</button>
         <input id="cardCsvFileInput" type="file" accept=".csv,.tsv,.txt" style="display:none;" />
-        <button id="togglePasteBtn" type="button" class="btn-sm">📋 마이쿠팡 화면 복사(Ctrl+A) 붙여넣기 ▾</button>
+        <button id="togglePasteBtn" type="button" class="btn-sm"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>마이쿠팡 화면 복사(Ctrl+A) 붙여넣기 ▾</button>
         <button id="addRowBtn" type="button" class="btn-sm">+ 행 추가</button>
         <button id="clearRowsBtn" type="button" class="btn-sm">초기화</button>
       </div>
